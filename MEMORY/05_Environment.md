@@ -160,3 +160,27 @@ tensorboard --logdir tb/ --port 6006
 | 训练看起来慢，GPU 未利用 | 前期在 CPU 做标注缓存 + Dirichlet 划分 | 等缓存生成完再观察 |
 | 换聚合/改超参后 mAP 更差 | 一次改了多个变量，无法归因 | 回退，改单变量重跑 |
 | IDE 里出现"永不结束的命令行" | 等待脚本用 `while pgrep -f "<实验名>"` 监控，**pgrep 会匹配到脚本自身命令行** → 死循环（仅 sleep，不占 GPU） | 改用**日志完成标记** + 有限次 `seq` 循环；已残留的用 `ps -eo pid,ppid,etime,cmd` 定位后 `kill` |
+
+## §7 归档与待删清单（2026-12-01）
+
+**归档根目录：`/root/dpfla_archive_20261201/`（未删除，项目提交前瘦身时可整体删除）**
+
+| 子目录 | 内容 | 数量 |
+|---|---|---:|
+| `log_visdrone_ipm/` | `log/visdrone/06–09` 四条 IPM 合格日志 | 4 |
+| `log_visdrone_replaced_v8m/` | 旧 v8m 的 `03` DPFLA MinMax、`05` TMean MinMax | 2 |
+| `logs_3_superseded/` | 已被合并文件覆盖的分段与中止：DPFLA MinMax `0739/0744/1055/2116`、NormClip MinMax `1110`、NormClip full_cycle `1750/2014/2022` | 8 |
+| `logs_3_abandoned/` | 已放弃/旧筛选：DPFLA `20261114_1222/1228/1524/1547`、FoolsGold 7 份、NormClip two_class `1431/1553` | 13 |
+| `logs_screen/` | 队列运行 stdout 副本（与 `logs_3` 内容重复） | 15 |
+| `tb_26s_fragments/` | `tb/` 中被合并/中止/已放弃的 26s run 目录 | 22 |
+| `tf_logs_26s_fragments/` | `/root/tf-logs/` 中同类 26s 碎片 | 11 |
+| `tf_logs_visdrone_v8m/` | `/root/tf-logs/` 中 VisDrone v8m 全部 9 条（baseline + MinMax 4 + IPM 4） | 9 |
+
+**当前保留（未归档）**
+
+- `log/visdrone/`：7 个文件——01 baseline、02 MinMax FedAvg、03 MinMax DPFLA(26s)、04 MinMax MKrum(v8m)、05 MinMax NormClip(26s)、07 标签翻转 DPFLA(26s)、09 标签翻转 NormClip(26s)；**06/08（标签翻转 FedAvg / MKrum）待 26s 跑后补**。
+- `logs_3/visdrone/`：仅 4 份最新合并日志（`_0758`/`_0833`/`_0907`/`_0951`）。
+- `tb/` 与 `/root/tf-logs/`：VisDrone 仅 4 条 26s 完整 run（`0759`/`0833`/`0907`/`0952`）；CIFAR 相关目录不动。
+- `logs_screen/`：仅 `defense_plan_console.log`、`defense_plan_state.json`、`defense_plan_summary.md`。
+
+> 删除前须知：`tb/` 归档项多为 git 已跟踪文件，移出后提交会显示删除，但 git 历史仍可回溯；`/root/` 归档不在仓库内，不受提交影响。

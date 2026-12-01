@@ -1,8 +1,23 @@
 # 03_History.md — 时间线（改动与回退）
 
-<!-- 最后更新：2026-11-24（启动 FoolsGold four_class 40×1） -->
+<!-- 最后更新：2026-12-01（Phase 5 完成；NormClip 选定） -->
 <!-- 追加式：新事件加在最上方。回退/证伪的事件保留，不删除。 -->
 <!-- 结论性判断请以 01_Facts.md 为准；本文件只记"做了什么、结果如何"。 -->
+
+## 2026-12-01
+
+- **重启 supervisor（07:58）**：清理 11-25 的过期 lock；Phase 5a DPFLA MinMax 从 `minmax_DPFLA_r20x1.pt`（R43）续跑，日志确认 `resume at round 44/50`。tmux 内 `python3` 不在 PATH，改用 `/root/miniconda3/bin/python3` 绝对路径启动。
+- **5a 完成（08:33）**：DPFLA MinMax 跑满 50 轮，**peak=35.40%（R49）**、末5 35.17；比 R43 的 35.04 提高 0.36。
+- **5b 完成（09:07）**：NormClip MinMax 50 轮，**peak=28.79%（R50）**、末5 28.51；对 DPFLA 35.40 → **lead +6.61，PASS**。supervisor 自动给出 MinMax 50 判定并进入 5c。
+- **5c 完成（09:51）**：NormClip full_cycle 50 轮，**peak=31.80%（R49）**、末5 29.89；对 DPFLA 待 5d 完成。
+- **5d 启动（09:51）**：DPFLA full_cycle 无历史断点，从 R1 跑到 R50（checkpoint `label_flip_full_cycle_DPFLA_r20x1.pt`）。
+- **日志/TB 合并问题与修复（上午）**：断点续跑每段生成新时间戳文件/目录；TensorBoard 对同目录多 event 文件加载不全（实测只看 1–43 段，曲线停在 R43），而非数据缺失。按用户要求**合并到最新时间戳**：event 文件按轮次拼成单文件放进最新目录，日志拼进最新日志文件；旧 event 文件移至 `/root/tb_resume_segments/`、`/root/tf_logs_resume_segments/`。验证：三个续跑 run 均为 50 步 [1..50]、重复 0（TB 数据服务 API）。
+- **5d 完成（13:58）**：DPFLA full_cycle 50 轮，**peak=35.30%（R50）**、末5 35.14，**R42 首次 ≥35**；对 NormClip 31.80 → **lead +3.50，PASS**。全程无 NaN/OOM。
+- **Phase 5 收尾（13:58）**：`defense_plan_state.json` 置 `status=done, selected=normclip`；summary 写入 `logs_screen/defense_plan_summary.md`。MinMax 50 与 full_cycle 50 两条线均满足 **DPFLA ≥35 且领先 ≥1**。
+- **数据核对（14:30）**：YOLO26s 当前口径下 Multi-Krum **完全无数据**（历史仅 2026-11-13 5 轮旧口径标签翻转，peak 26.25，已清理）；26s 无攻击基线仅存 11/09 日志（R10=36.02，TB 缺失）；26s FedAvg 无数据。
+- **用户决定（14:40）**：Multi-Krum 能通过是肯定的，**不急着跑**；先更新记忆/文档。
+- **日志/TB 整理（15:00 起，用户指令）**：IPM 四条合格日志与 v8m VisDrone TB 全部归档；26s 碎片/中止/已放弃 TB 归档；`logs_3` 的分段/中止/放弃日志归档；`logs_screen` 仅保留 console/state/summary。归档根目录 `/root/dpfla_archive_20261201/`，明细见 `05_Environment.md` §7（未删除，提交前瘦身可整体删除）。
+- **`log/` 矩阵更新（保持 9 行）**：IPM 位置改为标签翻转线，TMean 由 NormClip 替换——01 baseline、02 MinMax FedAvg、03 MinMax DPFLA(26s)、04 MinMax MKrum(v8m)、05 MinMax NormClip(26s)、06 标签翻转 FedAvg（待补）、07 标签翻转 DPFLA(26s)、08 标签翻转 MKrum（待补）、09 标签翻转 NormClip(26s)。README 已同步口径与归档说明。
 
 ## 2026-11-25
 

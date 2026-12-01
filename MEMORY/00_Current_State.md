@@ -1,6 +1,6 @@
 # 00_Current_State.md — 当前状态
 
-<!-- 最后更新：2026-11-24（同步 dev 7fb0cc1；补 FoolsGold 收尾） -->
+<!-- 最后更新：2026-12-01（Phase 5 完成；NormClip 选定） -->
 <!-- ⚠️ 本文件会过期。与 01_Facts.md 冲突时，以 01_Facts.md 的实测数据为准 -->
 
 ## 一句话
@@ -8,7 +8,7 @@
 **DPFLA**：联邦学习投毒防御项目，落地场景 **VisDrone + YOLO26s** 目标检测（历史阶段为 YOLOv8m/v8s）。
 
 - 原目标（无攻击联邦基线 mAP@0.5 ≥ 32%）→ ✅ **已超额**：**v8m @1280 跑满 25 轮 → 峰值 47.64%（R13）、平台 ≈47%**（见 `01_Facts.md` §1c）。
-- **当前阶段（2026-11-24）：YOLO26s 主线。** 基线 R10=36.02 / MinMax+DPFLA R11=35.69 已达标；**标签翻转线的防御对照仍未解决**——1–4 类筛选全败（TMean 结构性太强），FoolsGold one_class R42=35.32 反超 DPFLA 35.03，full_cycle R40=0.84% 属 FoolsGold 权重退化（无效）。**自动队列已停，待确认下一防御。**
+- **当前阶段（2026-12-01）：YOLO26s 主线，防御对照已选定。** Phase 5 完成——MinMax 50 轮：DPFLA **35.40** vs NormClip **28.79**（+6.61）；full_cycle 50 轮：DPFLA **35.30** vs NormClip **31.80**（+3.50）。两条线 DPFLA 均 ≥35 且领先 ≥1 → **第 2 个防御 = NormClip**（第 1 个 = Multi-Krum）。**Multi-Krum 的 26s 当前口径数据仍缺**（历史仅 2026-11-13 5 轮旧口径），用户 2026-12-01 明确“能通过是肯定的，不急着跑”。
 
 ## 高层路线（2026-10-23 用户定稿 → 详见 `08_Roadmap.md`）
 
@@ -63,7 +63,13 @@
   3. 若通过 → **NormClip + two_class 标签翻转**（41 轮，对齐 DPFLA two_class R41=35.04），再比峰值；领先 ≥1 则选 NormClip；若 two_class 峰值 >34.04（不达标）→ **NormClip + full_cycle 41 轮**，再比峰值；
   4. **2026-11-25 追加（优先）**：NormClip full_cycle 跑完后，**把 MinMax 下 DPFLA 与 NormClip 都补到 50 轮**，比较 50 轮峰值；若 DPFLA 领先 ≥1 → **NormClip full_cycle 与 DPFLA full_cycle 都补到 50 轮**，做同轮峰值比较；两条都符合则最终选 **NormClip**；
   5. FLDetector 兜底暂缓（仅在上述 50 轮复核不通过时再由用户决定）。
-  - **执行状态（2026-11-25 21:35 停止）**：用户要求今天先停，supervisor/训练已停止。**DPFLA MinMax：R43=35.04%（peak 35.04）**；**NormClip MinMax：43 轮 peak 27.95，领先 +7.09 PASS**；**NormClip full_cycle：41 轮 peak 30.72，lead +4.32 PASS**；**NormClip two_class 已舍弃**。Phase 5a 停在 R43（未完成 R44）。有效断点：`minmax_DPFLA_r20x1.pt`（R43）/ `minmax_normclip_r20x1.pt`（R43）/ `label_flip_full_cycle_normclip_r20x1.pt`（R41）。下次启动 supervisor 会自动从断点续跑：5a DPFLA MinMax 50 → 5b NormClip MinMax 50 → 5c NormClip full_cycle 50 → 5d DPFLA full_cycle 50。**已提交并推送 dev：`f5b2706`（LFS 3 个断点，1.4GB）。**
+  - **执行状态（2026-11-25 21:35 停止）**：用户要求今天先停，supervisor/训练已停止。**DPFLA MinMax：R43=35.04%（peak 35.04）**；**NormClip MinMax：43 轮 peak 27.95，领先 +7.09 PASS**；**NormClip full_cycle：41 轮 peak 30.72，lead +4.32 PASS**；**NormClip two_class 已舍弃**。Phase 5a 停在 R43（未完成 R44）。有效断点：`minmax_DPFLA_r20x1.pt`（R43）/ `minmax_normclip_r20x1.pt`（R43）/ `label_flip_full_cycle_normclip_r20x1.pt`（R41）。**已提交并推送 dev：`f5b2706`（LFS 3 个断点，1.4GB）。**
+  - **Phase 5 最终结果（2026-12-01 完成）**：supervisor 07:58 重启并续跑，四段全部跑满 50 轮——
+    - **MinMax 50**：DPFLA **35.40%**（R49，末5 35.17）vs NormClip **28.79%**（R50）→ **lead +6.61 PASS**；
+    - **full_cycle 50**：DPFLA **35.30%**（R50，末5 35.14，R42 首次 ≥35）vs NormClip **31.80%**（R49）→ **lead +3.50 PASS**；
+    - 两条线 DPFLA 均 **≥35** 且领先 ≥1 → **NormClip 选为第 2 个防御对照**；`defense_plan_state.json` 为 `status=done, selected=normclip`。明细见 `01_Facts.md` §12.6。
+    - 产物：4 个 50 轮 checkpoint；日志/TB 已按“合并到最新时间戳”规则合并（详见 §12.6 与 `03_History.md` 2026-12-01）。
+    - **日志归档（2026-12-01）**：`log/visdrone` 保持 9 行矩阵——IPM 位改为标签翻转、TMean 由 NormClip 替换；IPM 4 条 + v8m 2 条 + 碎片日志/TB 全部归档到 `/root/dpfla_archive_20261201/`（未删除，提交前可删），清单见 `05_Environment.md` §7。06/08（标签翻转 FedAvg/MKrum）待 26s 跑后补。
 - **待办：`log/` 的 26s 刷新（2026-11-14 用户定稿）**：用 YOLO26s 按原实验逻辑重跑，逐个替换 `log/` 中的日志；**本轮只替换 DPFLA**，且必须使用 **26s + r20×1（20 轮起、1 epoch/轮、LR8e-4）的完整日志**，未跑完不替换；11×3 日志不作为替换依据。CIFAR 非 YOLO，不参与 26s 替换；IPM 已弃用，待后续处理。当前 r20×1 标签翻转 DPFLA 跑完后补入对应日志；MinMax 需后续同口径跑完再替换。其余方法（baseline / FedAvg / MKrum / TMean）何时替换待定。
 - **代码改造清单（已完成）**：`yolo_wrapper`（family/换头/E2ELoss/device）、`model.py`、`DPFLA`（动态 layer22/23）、`fl_core`（评估子进程/TB family/每轮 checkpoint）、`server`（全实验自动 checkpoint）、分布式 CLI、50 轮队列、VisDrone 入口默认值、标签翻转 pattern 参数化 + MKrum/TMean 入口、CIFAR flip_ratio 修复。历史 v8m/v8s 复现需显式 `YOLO_MODEL_FAMILY=8`。
 
@@ -136,9 +142,10 @@ COMMON="YOLO_MODEL_SIZE=m FL_IMG_SIZE=1280 FL_TRAIN_BATCH_SIZE=16 FL_AMP=1 FL_TE
 4. **已完成里程碑**：32% → 35.92%（1024/v8s，R15）→ **47.64%**（1280/v8m，R13 峰值；25 轮平台 ≈47%）。两次都**非单变量**，若要写进论文需补归因臂。
 5. **"换聚合模型"已证伪**（`04_Retracted.md` R1）；**轮数增加已排除**（曲线已收敛）。
 
-## 已知未决 / 风险（2026-11-02）
+## 已知未决 / 风险（2026-12-01）
 
-- ⚠️ **标签翻转线防御对照未定（2026-11-16）**：TMean 结构性不可胜（裁剪比例=恶意率）、FoolsGold one_class 反超 DPFLA 0.29、full_cycle 权重退化无效；需决定是否继续 NormClip → FLDetector → FLAME。
+- ✅ **标签翻转线防御对照已定（2026-12-01）**：NormClip 为第 2 个防御（full_cycle 50：DPFLA 35.30 vs 31.80，+3.50）。TMean 结构性不可胜、FoolsGold 已放弃、FLDetector/FLAME 暂缓。
+- ⚠️ **YOLO26s 当前口径下 Multi-Krum 数据缺失（2026-12-01）**：无 50 轮 checkpoint/TB/日志；历史仅 2026-11-13 一次 5 轮旧口径标签翻转（peak 26.25%，已清理），无 MinMax 数据。用户明确“能通过是肯定的，不急着跑”。另：26s 无攻击基线 TB 缺失（仅 11/09 日志 R10=36.02）、26s FedAvg 无数据。
 - ⚠️ **VisDrone 分布式 50 轮待复跑**：42/50 因 12h orchestrator 超时中断，R42 server mAP=36.53%，无 `result.json` / checkpoint，不能续跑；最新提交 `0a78a7e` 已把超时提到 18h，需从头重跑。
 - ⚠️ **VisDrone 50 轮口径不可与历史直接横比**：12 step/轮（50×12=600 step ≈ 历史 5 轮），基线 39.65 低于历史 5 轮 45.08 / 25 轮 47.64；若要写进论文，需补“同训练量”对照臂或明确注明口径。
 - ⚠️ **CIFAR 两条攻击线基线不同**：标签线为 M5 + 48 step/轮（基线 73.74），MinMax 线为 24 step/轮（基线 71.24），跨线比较必须先对齐口径。

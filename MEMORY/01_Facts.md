@@ -728,9 +728,30 @@ FedAvg vs FedBN 逐轮（同口径）：
 - full_cycle 比 two_class 更强，NormClip 峰值从 35.11 降到 30.72；**两套口径结果相反：two_class FAIL（-0.07），full_cycle PASS（+4.32）**。
 - 按用户 2026-11-25 追加计划，继续 Phase 5：MinMax 两臂补 50 → 若达标，full_cycle 两臂也补 50。
 
-### 12.5 Phase 5：50 轮复核（进行中）
+### 12.5 Phase 5：50 轮复核（2026-11-25 启动、2026-12-01 完成；结果见 12.6）
 
 - **5a（21:16 启动，21:35 停止）**：DPFLA MinMax 从 R43 续到 50，停在 **R43**（未完成 R44）；checkpoint `minmax_DPFLA_r20x1.pt`（R43，563MB）。
 - 计划顺序：5b NormClip MinMax R43→50 → 5c NormClip full_cycle R41→50 → 5d DPFLA full_cycle 0→50。
 - 最终判定：MinMax 50 轮峰值领先 ≥1 → 再比 full_cycle 50 轮峰值；两条都领先 ≥1 才选 NormClip。
 - **2026-11-25 21:35 用户要求今日先停**：上述断点（minmax_DPFLA R43 / minmax_normclip R43 / full_cycle_normclip R41）已上传 dev；下次启动 supervisor 自动续跑。
+
+### 12.6 Phase 5 最终结果：MinMax 50 与 full_cycle 50（2026-12-01）★
+
+> 口径：10 客户端 / IID / 30% 恶意 / YOLO26s@1280 / BS16 / AMP / **1 epoch 每轮、LR 8e-4** / `FL_GRADIENT_SCALE=1`；四臂均跑满 50 轮，无提前停止。
+
+| 攻击线 | DPFLA peak | NormClip peak | 差值 | 判定 |
+|---|---:|---:|---:|---|
+| MinMax 50 轮 | **35.40%**（R49；末5 35.17） | 28.79%（R50；末5 28.51） | **+6.61** | PASS |
+| full_cycle 50 轮 | **35.30%**（R50；末5 35.14） | 31.80%（R49；末5 29.89） | **+3.50** | PASS |
+
+- 【判定】DPFLA 两条线峰值均 **≥35**，且领先 NormClip **≥1** → **NormClip 确定为第 2 个防御对照**（第 1 个为 Multi-Krum）。`logs_screen/defense_plan_state.json`：`status=done, selected=normclip`。
+- 【5a】DPFLA MinMax R43→50 续跑（07:58–08:33）：R44–R50 = 34.83 / 34.75 / 35.13 / 34.93 / 35.19 / **35.40** / 35.22；比 R43 的 35.04 高 0.36。
+- 【5b】NormClip MinMax R43→50（08:33–09:07）：peak **28.79%** @R50，末5 28.51；对 DPFLA 35.40 → lead +6.61。
+- 【5c】NormClip full_cycle R41→50（09:07–09:51）：peak **31.80%**（R49），R50=28.96，末5 29.89；比 41 轮时的 30.72 提高 1.08。
+- 【5d】DPFLA full_cycle 0→50（09:51–13:58，从头）：R1=5.35 … R35=34.28 … **R42 首次 ≥35** … R48=35.18 / R49=35.10 / R50=**35.30**（峰值）；末5 35.14。全程无 NaN/OOM；该线无历史断点，故为单段完整运行。
+- 【checkpoint】`checkpoints/minmax_DPFLA_r20x1.pt`（50 轮）/ `minmax_normclip_r20x1.pt`（50）/ `label_flip_full_cycle_normclip_r20x1.pt`（50）/ `label_flip_full_cycle_DPFLA_r20x1.pt`（50）。
+- 【日志】`logs_screen/dpfla_minmax_50_20261201_075826.log`（R44–50）、`normclip_minmax_50_20261201_083305.log`（R44–50）、`normclip_full_50_20261201_090708.log`（R42–50）、`dpfla_full_cycle_50_20261201_095139.log`（R1–50）。
+- 【TB】`tb/` 与 `/root/tf-logs/` 中对应最新目录：DPFLA MinMax `..._yolo26s_img1280_20261201_0759`；NormClip MinMax `..._20261201_0833`；NormClip full_cycle `..._20261201_0907`；DPFLA full_cycle `..._20261201_0952`。
+- 【TB 合并教训】断点续跑会为每段新建带时间戳的 TB 目录；**TensorBoard 对同一 run 目录内多个 event 文件加载会漏数据**（实测只看得到 1–43 段，曲线停在 R43）。已把各段 event 文件按轮次**拼成单个 event 文件**并放入最新时间戳目录（`tb/` 与 `/root/tf-logs/` 两处），旧文件移至 `/root/tb_resume_segments/`、`/root/tf_logs_resume_segments/`。日志同样合并进最新时间戳文件：`run_screen_minmax_DPFLA_20261201_0758.log`（50 轮）/ `run_screen_minmax_normclip_20261201_0833.log`（50）/ `run_normclip_label_flipping_20261201_0907.log`（50）/ `run_dpfla_label_flipping_20261201_0951.log`（50）。TB 数据服务 API 校验：DPFLA MinMax / NormClip MinMax / NormClip full_cycle 三个合并 run 均为 `50 步 [1..50]，重复 0`；DPFLA full_cycle 单段本身为 50 步。
+- 【数据缺口（2026-12-01 核对）】YOLO26s 当前口径下 **Multi-Krum 无任何 50 轮数据**（无 checkpoint / TB / 日志）；历史仅 **2026-11-13 一次 5 轮旧口径标签翻转**（peak 26.25%，已清理，不可用），**无 MinMax 数据**。另：26s 无攻击基线只有 11/09 日志（R10=36.02，TB 目录缺失）；26s FedAvg（攻击无防御）无数据。
+- 【用户决定（2026-12-01）】Multi-Krum 通过是肯定的，**不急着跑**；先更新记忆/文档。

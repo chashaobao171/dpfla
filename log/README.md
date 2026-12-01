@@ -1,12 +1,13 @@
-# 正式验收日志索引（2026-11-01）
+# 正式验收日志索引（2026-12-01）
 
-本目录收录最终验收矩阵日志：CIFAR10 9 条、VisDrone 9 条。2026-11-14 起开始用 YOLO26s 重跑并逐个替换；DPFLA 行等 **26s r20×1 完整日志**跑完后再替换，详见下方说明。
+本目录收录最终验收矩阵日志：CIFAR10 9 条、VisDrone 9 条。VisDrone 自 2026-12-01 起完成 26s r20×1 替换；IPM 四条已归档，TMean 行由 NormClip 替换，标签翻转线占用原 IPM 位置。
 
 - 恶意客户端比例均为 30%，不放大梯度。
-- 主口径为末 5 轮均值，同时记录 R50。
+- 主口径为末 5 轮均值，同时记录 R50 与峰值。
 - CIFAR MinMax 线为 24 step/轮；无攻击基线为 48 step/轮；标签翻转线为 **M5 全类循环映射 + 48 step/轮**。
-- VisDrone 为 12 step/轮，指标为 mAP@0.5（%）。
-- 旧 5 轮、15 轮、中断、被替换及无关日志/TB 已移至 `/root/dpfla_cleanup_20261101/`，未直接删除。
+- VisDrone 旧 9 条为 v8m 12 step/轮；2026-12-01 起 **DPFLA / NormClip 四条**替换为 **26s r20×1 50 轮**（1 epoch/轮、LR8e-4、50 轮）。**两种口径不可横比**。
+- 26s 行的训练口径：10 客户端 / IID / 30% 恶意 / YOLO26s@1280 / BS16 / AMP / `FL_GRADIENT_SCALE=1`；标签翻转行为 `full_cycle`。
+- 归档：IPM 四条 + 旧 v8m 的 DPFLA/TMean 两条，以及本次清理的碎片日志/TB，统一在 `/root/dpfla_archive_20261201/`（未删除，提交前瘦身时可删）。
 - **2026-11-14 起**：用 YOLO26s 重跑并逐个替换本目录日志；**本轮只替换 DPFLA**，且必须使用 **26s + r20×1（20 轮起、1 epoch/轮、LR8e-4）的完整日志**，未跑完不替换；11×3 日志不作为替换依据。CIFAR 非 YOLO，不参与 26s 替换；IPM 已弃用，待后续处理；其余方法（baseline/FedAvg/MKrum/TMean）何时替换待定。
 
 ## CIFAR10（准确率 %）
@@ -29,20 +30,22 @@
 
 | 攻击 | 方法 | R50 | 末5 | 收录文件 |
 |---|---|---:|---:|---|
-| 无攻击 | FedAvg | 39.65 | 39.12 | `visdrone/01_baseline__run_no_attack_baseline_20261031_1258.log` |
-| MinMax | FedAvg | 30.23 | 29.89 | `visdrone/02_attack_nodefense_minmax__run_screen_minmax_fedavg_20261031_1729.log` |
-| MinMax | DPFLA | **38.36** | **37.85** | `visdrone/03_attack_dpfla_minmax__run_screen_minmax_DPFLA_20261031_1504.log` |
-| MinMax | Multi-Krum | 14.09 | 13.86 | `visdrone/04_attack_mkrum_minmax__run_screen_minmax_mkrum_20261031_2212.log` |
-| MinMax | Trimmed-Mean | 28.12 | 27.70 | `visdrone/05_attack_tmean_minmax__run_screen_minmax_tmean_20261031_1951.log` |
-| IPM | FedAvg | 35.87 | 35.36 | `visdrone/06_attack_nodefense_ipm__run_screen_ipm_fedavg_20261101_0240.log` |
-| IPM | DPFLA | **38.32** | **37.99** | `visdrone/07_attack_dpfla_ipm__run_screen_ipm_DPFLA_20261101_0034.log` |
-| IPM | Multi-Krum | 26.17 | 25.55 | `visdrone/08_attack_mkrum_ipm__run_screen_ipm_mkrum_20261101_0655.log` |
-| IPM | Trimmed-Mean | 32.55 | 32.08 | `visdrone/09_attack_tmean_ipm__run_screen_ipm_tmean_20261101_0446.log` |
+| 无攻击 | FedAvg | 39.65 | 39.12 | `visdrone/01_baseline__run_no_attack_baseline_20261031_1258.log`（v8m） |
+| MinMax | FedAvg | 30.23 | 29.89 | `visdrone/02_attack_nodefense_minmax__run_screen_minmax_fedavg_20261031_1729.log`（v8m） |
+| MinMax | DPFLA（26s，peak **35.40**@R49） | **35.22** | **35.17** | `visdrone/03_attack_dpfla_minmax__run_screen_minmax_DPFLA_20261201_0758.log` |
+| MinMax | Multi-Krum | 14.09 | 13.86 | `visdrone/04_attack_mkrum_minmax__run_screen_minmax_mkrum_20261031_2212.log`（v8m，26s 待跑） |
+| MinMax | NormClip（26s，peak **28.79**@R50） | 28.79 | 28.51 | `visdrone/05_attack_normclip_minmax__run_screen_minmax_normclip_20261201_0833.log` |
+| 标签翻转 | FedAvg | — | — | 待补（26s 未跑） |
+| 标签翻转 | DPFLA（26s，full_cycle，peak **35.30**@R50） | **35.30** | **35.14** | `visdrone/07_attack_dpfla_label_fullcycle__run_dpfla_label_flipping_20261201_0951.log` |
+| 标签翻转 | Multi-Krum | — | — | 待补（26s 未跑） |
+| 标签翻转 | NormClip（26s，full_cycle，peak **31.80**@R49） | 28.96 | 29.89 | `visdrone/09_attack_normclip_label_fullcycle__run_normclip_label_flipping_20261201_0907.log` |
 
-MinMax 线末 5 轮：DPFLA 领先 Multi-Krum **+23.99**、Trimmed-Mean **+10.15**。IPM 线分别领先 **+12.44 / +5.91**。两条攻击均满足 DPFLA 相对两种防御领先不少于 1 个百分点的目标。
+26s r20×1 50 轮结论：MinMax 线 DPFLA 峰值 **35.40** vs NormClip **28.79**（+6.61）；标签翻转 full_cycle 线 DPFLA **35.30** vs NormClip **31.80**（+3.50）。DPFLA 两条线均 **≥35** 且领先 ≥1。旧 v8m 行的 +23.99/+10.15 仅作历史记录，不可与 26s 行横比。
 
-> 2026-11-14：DPFLA 日志替换规则——只使用 **YOLO26s + r20×1（20 轮起、1 epoch/轮、LR8e-4）的完整日志**；当前 r20×1 标签翻转 DPFLA 仍在跑，跑完后再替换；11×3 日志（R11=35.69）仅作历史参考，不作为替换依据。IPM 行（07）仍为旧 v8m 日志，IPM 已弃用，待后续处理。
+> 2026-12-01：IPM 四条（原 06–09）与旧 v8m 的 DPFLA MinMax / TMean MinMax 已移入 `/root/dpfla_archive_20261201/`；IPM 位置改为标签翻转线，TMean 由 NormClip 替换，矩阵保持 9 行。06/08 两条（标签翻转 FedAvg / Multi-Krum）待 26s 重跑后补入。
 
 ## TensorBoard
 
-2026-11-14：`tb/` 与 `logs_3/` 已在 dev 分支清理，完整快照见 `archive/2026-11-14-pre-26s-log-refresh`。后续 YOLO26s 新跑会重新生成对应 run。
+- 当前 `tb/` 与 `/root/tf-logs/` 的 VisDrone 仅保留 **4 条 26s 完整 run**（单文件 1–50）：DPFLA MinMax `20261201_0759`、NormClip MinMax `20261201_0833`、NormClip full_cycle `20261201_0907`、DPFLA full_cycle `20261201_0952`。
+- 已归档（未删除，提交前瘦身可删）：26s 碎片/中止/已放弃 run 在 `/root/dpfla_archive_20261201/tb_26s_fragments/`（22 个）与 `tf_logs_26s_fragments/`（11 个）；VisDrone v8m 9 条在 `/root/dpfla_archive_20261201/tf_logs_visdrone_v8m/`。
+- 历史快照：`archive/2026-11-14-pre-26s-log-refresh`。

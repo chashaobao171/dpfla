@@ -259,4 +259,4 @@ Phase 5 分布式 YOLO26s 可用性 → G5
 Phase 6 归档 + 回写 01_Facts / 00 / 03 / 08 / 09
 ```
 
-**当前状态（2026-11-24）**：Phase 0/1/2 已完成——基线 R10=**36.02%**、MinMax+DPFLA R11=**35.69%**。标签翻转线按 `11_LabelFlip_50R_Plan.md` 推进：1–4 类筛选全败（TMean 结构性太强），FoolsGold one_class R42=35.32 反超 DPFLA 35.03（FAIL），full_cycle R40=0.84% 属 FoolsGold 权重退化（无效）。Phase 3（50 轮复核）、Phase 4（CIFAR 回归）、Phase 5（分布式 26s）均未启动。
+**当前状态（2026-12-01）**：Phase 0/1/2 已完成——基线 R10=**36.02%**、MinMax+DPFLA R11=**35.69%**。**防御对照已选定**：MinMax 50 轮 DPFLA **35.40%** vs NormClip 28.79%（+6.61）；full_cycle 50 轮 DPFLA **35.30%** vs NormClip 31.80%（+3.50）；两条线均 ≥35 且领先 ≥1 → **第 2 个防御 = NormClip**（第 1 个 = Multi-Krum，26s 当前口径数据仍缺，用户 2026-12-01 明确不急着跑）。FoolsGold 已放弃；TMean 结构性不可胜。Phase 4（CIFAR 回归）、Phase 5（分布式 26s）均未启动。明细见 `01_Facts.md` §12.6。
