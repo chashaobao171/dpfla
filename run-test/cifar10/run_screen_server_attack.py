@@ -3,7 +3,7 @@ CIFAR10 服务端注入攻击筛选脚本（用于挑出让 DPFLA 领先基线�
 
 用法（环境变量控制）：
   FL_SERVER_ATTACK=minmax|alie|signflipping   # 攻击范式（默认 minmax）
-  FL_RULE=fedavg|DPFLA|mkrum|tmean            # 聚合/防御方法（默认 DPFLA）
+  FL_RULE=fedavg|DPFLA|mkrum|tmean|normclip   # 聚合/防御方法（默认 DPFLA）
   FL_GLOBAL_ROUNDS=5                          # 筛选用短轮（正式对比请用 15）
 
 口径与 run_dpfla_gaussian.py 一致：ResNet18CIFAR / 10 客户端 / BS64 / lr0.01 / IID /

@@ -1,8 +1,12 @@
 # 03_History.md — 时间线（改动与回退）
 
-<!-- 最后更新：2026-12-01（Phase 5 完成；NormClip 选定） -->
+<!-- 最后更新：2026-12-02（日志命名加模型标识） -->
 <!-- 追加式：新事件加在最上方。回退/证伪的事件保留，不删除。 -->
 <!-- 结论性判断请以 01_Facts.md 为准；本文件只记"做了什么、结果如何"。 -->
+
+## 2026-12-02
+
+- **日志命名加模型标识**：`log/` 正式归档统一为 `<序号>_<攻击>_<方法>_<模型>__<原始日志名>.log`，16 条已重命名（VisDrone：`yolov8m` / `yolo26s`；CIFAR：`resnet18cifar`）；[server.py](file:///root/chashaobao/DPFLA-master/server.py) 的 `generate_log_file` 同步在 `logs_3` 原始日志名中插入模型 token（如 `run_screen_minmax_mkrum_yolo26s_<时间戳>.log`）。`log/README.md` 索引与命名规则已同步。
 
 ## 2026-12-01
 

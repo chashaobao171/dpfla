@@ -18,24 +18,37 @@ def _set_process_timezone_to_beijing():
             time.tzset()
 
 
+def _model_tag(args):
+    """日志命名用模型标识：yolov8m / yolo26s / resnet18cifar 等。"""
+    model_name = (args.get_model_name() or "").strip().lower()
+    if model_name == "yolo":
+        family = (os.environ.get("YOLO_MODEL_FAMILY") or "8").strip()
+        size = (os.environ.get("YOLO_MODEL_SIZE") or "s").strip().lower()
+        prefix = "yolov8" if family == "8" else f"yolo{family}"
+        return f"{prefix}{size}"
+    return model_name or "unknown_model"
+
+
 def generate_log_file(args, experiment_tag=None, start_time=None):
     """
-    生成简洁的日志文件名，仅包含：
+    生成简洁的日志文件名，包含：
     - 数据集子目录（按 dataset_name 自动分桶）
     - 运行脚本名（experiment_tag）
+    - 模型标识（如 yolov8m / yolo26s / resnet18cifar）
     - 时间戳（到分钟，格式 YYYYMMDD_HHMM）
     示例:
-    logs_3/visdrone/run_dpfla_label_flipping_20260331_1255.log
+    logs_3/visdrone/run_dpfla_label_flipping_yolo26s_20260331_1255.log
     """
     if start_time is None:
         start_time = datetime.now(BEIJING_TZ)
 
     timestamp = start_time.strftime('%Y%m%d_%H%M')
     tag = experiment_tag or "unknown_script"
+    model_tag = _model_tag(args)
     dataset_name = (args.get_dataset_name() or "unknown_dataset").strip().lower()
     log_dir = os.path.join("./logs_3", dataset_name)
     os.makedirs(log_dir, exist_ok=True)
-    savepath = os.path.join(log_dir, f"{tag}_{timestamp}.log")
+    savepath = os.path.join(log_dir, f"{tag}_{model_tag}_{timestamp}.log")
     return savepath
 
 
