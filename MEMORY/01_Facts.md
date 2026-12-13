@@ -755,3 +755,27 @@ FedAvg vs FedBN 逐轮（同口径）：
 - 【TB 合并教训】断点续跑会为每段新建带时间戳的 TB 目录；**TensorBoard 对同一 run 目录内多个 event 文件加载会漏数据**（实测只看得到 1–43 段，曲线停在 R43）。已把各段 event 文件按轮次**拼成单个 event 文件**并放入最新时间戳目录（`tb/` 与 `/root/tf-logs/` 两处），旧文件移至 `/root/tb_resume_segments/`、`/root/tf_logs_resume_segments/`。日志同样合并进最新时间戳文件：`run_screen_minmax_DPFLA_20261201_0758.log`（50 轮）/ `run_screen_minmax_normclip_20261201_0833.log`（50）/ `run_normclip_label_flipping_20261201_0907.log`（50）/ `run_dpfla_label_flipping_20261201_0951.log`（50）。TB 数据服务 API 校验：DPFLA MinMax / NormClip MinMax / NormClip full_cycle 三个合并 run 均为 `50 步 [1..50]，重复 0`；DPFLA full_cycle 单段本身为 50 步。
 - 【数据缺口（2026-12-01 核对）】YOLO26s 当前口径下 **Multi-Krum 无任何 50 轮数据**（无 checkpoint / TB / 日志）；历史仅 **2026-11-13 一次 5 轮旧口径标签翻转**（peak 26.25%，已清理，不可用），**无 MinMax 数据**。另：26s 无攻击基线只有 11/09 日志（R10=36.02，TB 目录缺失）；26s FedAvg（攻击无防御）无数据。
 - 【用户决定（2026-12-01）】Multi-Krum 通过是肯定的，**不急着跑**；先更新记忆/文档。
+
+### 12.7 VisDrone 26s 九条补齐（2026-12-12/13）★
+
+> 口径：10 客户端 / IID / 30% 恶意 / YOLO26s@1280 / BS16 / AMP / **1 epoch 每轮、LR8e-4** / `FL_GRADIENT_SCALE=1`；均跑满 50 轮、无提前停止。旧 v8m 行已全部归档，不可与 26s 横比。
+
+| 行 | 攻击 | 方法 | R50 | 末5 | peak |
+|---|---|---|---:|---:|---:|
+| 01 | 无攻击 | FedAvg | 36.29 | 36.38 | 36.57（R49） |
+| 02 | MinMax | FedAvg | 29.28 | 29.02 | 29.28（R50） |
+| 03 | MinMax | DPFLA | 35.22 | 35.17 | **35.40**（R49） |
+| 04 | MinMax | Multi-Krum | 15.83 | 15.29 | 15.83（R50） |
+| 05 | MinMax | NormClip | 28.79 | 28.51 | 28.79（R50） |
+| 06 | 标签翻转 full_cycle | FedAvg | 28.12 | 29.56 | 31.89（R49） |
+| 07 | 标签翻转 full_cycle | DPFLA | **35.30** | 35.14 | **35.30**（R50） |
+| 08 | 标签翻转 full_cycle | Multi-Krum | 34.09 | 33.59 | 34.09（R50） |
+| 09 | 标签翻转 full_cycle | NormClip | 28.96 | 29.89 | 31.80（R49） |
+
+- 【判定】两条线 DPFLA 均 **≥35** 且领先三个对照 ≥1：
+  - MinMax：vs FedAvg **+6.12**、MKrum **+19.57**、NormClip **+6.61**（末5 +6.15 / +19.88 / +6.66）。
+  - 标签翻转：vs FedAvg **+3.41**、MKrum **+1.21**、NormClip **+3.50**（末5 +5.58 / +1.55 / +5.25）。MKrum 为最紧的一条。
+- 【产物】checkpoint：`baseline_fedavg_r20x1.pt` / `minmax_fedavg_r20x1.pt` / `minmax_mkrum_r20x1.pt` / `label_flip_full_cycle_fedavg_r20x1.pt` / `label_flip_full_cycle_mkrum_r20x1.pt`；日志已按 `log/visdrone/01–09` 归档（06 为 18:38+21:45 两段拼接）。
+- 【CIFAR NormClip（2026-12-12）】05 标签线 peak **69.48** / 末5 68.68，对 DPFLA 70.49（peak）/70.30（末5）领先 **+1.01 / +1.57**，末10 +2.04；**未达 +2 门槛**，用户决定暂按“收录通过”处理。09 MinMax peak 56.86 / 末5 56.44，对 DPFLA 68.12 领先 **+11.26**。
+- 【κ 探针结论】κ=1.0 每轮裁 5/10；κ=1.05/1.2/1.4 均裁 0/10（退化为 FedAvg）；κ=0.8 裁 10/10 且 R1=10.00%。范数聚集紧，κ 是悬崖不是旋钮。
+- 【分布式 26s（2026-12-13）】50/50 轮、每轮 10 client、无 Traceback；peak **13.72%**（R50）、末5 13.60%。沿用旧 v8m 的 12 step/轮，26s 欠拟合，**仅可用性验证，不作 mAP 结论**。

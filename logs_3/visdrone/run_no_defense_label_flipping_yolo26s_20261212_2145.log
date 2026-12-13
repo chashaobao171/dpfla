@@ -1,0 +1,1177 @@
+2026-12-12 21:45:05.236 | DEBUG    | federated_learning.arguments:log:257 - Arguments: 
+Batch Size: 16
+Test Batch Size: 64
+Global Rounds: 50
+Local Epochs: 1
+Learning Rate: 0.0008
+Momentum: 0.9
+Device: cuda
+Log Interval: 100
+Number of Clients: 10
+Dataset: VisDrone
+Model Name: YOLO
+Data distribution: IID
+Aggregation rule: fedavg
+Attack Type: label_flipping
+Malicious Rate: 30.0%
+Malicious Behavior Rate: 1.0
+
+2026-12-12 21:45:05.238 | INFO     | federated_learning.utils.sampling:distribute_dataset:21 - --> Loading of VisDrone dataset
+2026-12-12 21:45:05.240 | INFO     | federated_learning.datasets.visdrone_dataset:_load_or_create_cache:174 - Loading cached annotations from /root/chashaobao/DPFLA-master/cache/cache_VisDrone_train_6471_6ec8b842.pkl
+2026-12-12 21:45:05.376 | INFO     | federated_learning.datasets.visdrone_dataset:_load_or_create_cache:177 - ✓ Loaded 6471 cached annotations
+2026-12-12 21:45:05.376 | INFO     | federated_learning.datasets.visdrone_dataset:__init__:152 - --> Loaded VisDrone train dataset: 6471 images
+2026-12-12 21:45:05.377 | INFO     | federated_learning.datasets.visdrone_dataset:_load_or_create_cache:174 - Loading cached annotations from /root/chashaobao/DPFLA-master/cache/cache_VisDrone_val_548_f6f27a02.pkl
+2026-12-12 21:45:05.392 | INFO     | federated_learning.datasets.visdrone_dataset:_load_or_create_cache:177 - ✓ Loaded 548 cached annotations
+2026-12-12 21:45:05.392 | INFO     | federated_learning.datasets.visdrone_dataset:__init__:152 - --> Loaded VisDrone val dataset: 548 images
+2026-12-12 21:45:05.392 | INFO     | federated_learning.utils.sampling:sample_dirichlet:239 - 从缓存加载标签: cache_VisDroneDataset_6471_labels.pkl
+2026-12-12 21:45:05.395 | INFO     | federated_learning.utils.sampling:distribute_dataset:51 - --> Dataset has been loaded!
+2026-12-12 21:45:05.395 | INFO     | federated_learning.models.model:setup_model:27 - --> Creating YOLO model.....
+2026-12-12 21:45:05.395 | INFO     | federated_learning.models.yolo_wrapper:__init__:132 - --> Creating YOLO26s (pretrained backbone, detection nc=10, aligned with VisDrone val)
+2026-12-12 21:45:05.738 | INFO     | federated_learning.models.yolo_wrapper:__init__:151 - → Loading pretrained YOLO26s model (yolo26s.pt)...
+2026-12-12 21:45:05.793 | INFO     | federated_learning.models.yolo_wrapper:__init__:153 - ✓ Loaded pretrained YOLO26s (COCO head 将在下方替换为 nc=10)
+2026-12-12 21:45:05.807 | INFO     | federated_learning.models.yolo_wrapper:__init__:238 - ✓ 检测头已替换: nc 80 → 10 (reg_max=1, end2end=True；骨干仍为 COCO 预训练)
+2026-12-12 21:45:05.808 | INFO     | federated_learning.models.yolo_wrapper:__init__:265 - ✓ criterion 初始化: E2ELoss（family=26）
+2026-12-12 21:45:05.809 | DEBUG    | federated_learning.models.yolo_wrapper:__init__:286 - ✓ 已启用所有模型参数的梯度
+2026-12-12 21:45:05.809 | DEBUG    | federated_learning.models.yolo_wrapper:__init__:291 - ✓ 已将criterion移到设备: cpu
+2026-12-12 21:45:05.809 | DEBUG    | federated_learning.models.yolo_wrapper:__init__:293 - ✓ 将使用YOLO模型内置损失函数
+2026-12-12 21:45:05.810 | INFO     | federated_learning.models.yolo_wrapper:__init__:305 - --> YOLO model has been created!
+2026-12-12 21:45:05.810 | INFO     | federated_learning.models.model:setup_model:76 - --> Model has been created!
+2026-12-12 21:45:05.810 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-12 21:45:05.997 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-12 21:45:05.998 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-12 21:45:05.998 | INFO     | federated_learning.fl_core:__init__:116 - --> Distributing training data among clients
+2026-12-12 21:45:05.998 | INFO     | federated_learning.fl_core:__init__:124 - --> Training data have been distributed among clients
+2026-12-12 21:45:05.998 | INFO     | federated_learning.fl_core:__init__:127 - --> Creating peets instances
+2026-12-12 21:45:05.999 | INFO     | federated_learning.fl_core:__init__:140 - --> Creating 10 client instances...
+2026-12-12 21:45:05.999 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 1/10 (ID: 2)
+2026-12-12 21:45:05.999 | INFO     | federated_learning.fl_core:__init__:152 -   ✓ Client 1 created as ATTACKER
+2026-12-12 21:45:05.999 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 2/10 (ID: 7)
+2026-12-12 21:45:05.999 | INFO     | federated_learning.fl_core:__init__:152 -   ✓ Client 2 created as ATTACKER
+2026-12-12 21:45:05.999 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 3/10 (ID: 4)
+2026-12-12 21:45:05.999 | INFO     | federated_learning.fl_core:__init__:152 -   ✓ Client 3 created as ATTACKER
+2026-12-12 21:45:05.999 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 4/10 (ID: 8)
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:158 -   ✓ Client 4 created as HONEST
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 5/10 (ID: 0)
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:158 -   ✓ Client 5 created as HONEST
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 6/10 (ID: 9)
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:158 -   ✓ Client 6 created as HONEST
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 7/10 (ID: 1)
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:158 -   ✓ Client 7 created as HONEST
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 8/10 (ID: 6)
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:158 -   ✓ Client 8 created as HONEST
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 9/10 (ID: 5)
+2026-12-12 21:45:06.000 | INFO     | federated_learning.fl_core:__init__:158 -   ✓ Client 9 created as HONEST
+2026-12-12 21:45:06.001 | INFO     | federated_learning.fl_core:__init__:142 -   Creating client 10/10 (ID: 3)
+2026-12-12 21:45:06.001 | INFO     | federated_learning.fl_core:__init__:158 -   ✓ Client 10 created as HONEST
+2026-12-12 21:45:06.001 | INFO     | federated_learning.fl_core:__init__:160 - --> All 10 clients created successfully!
+2026-12-12 21:45:06.001 | INFO     | federated_learning.fl_core:__init__:161 -   Total ATTACKERS: 3
+2026-12-12 21:45:06.001 | INFO     | federated_learning.fl_core:__init__:162 -   Total HONEST: 7
+2026-12-12 21:45:06.042 | INFO     | federated_learning.fl_core:run_experiment:613 - ===>Simulation started...
+2026-12-12 21:45:06.042 | INFO     | federated_learning.fl_core:run_experiment:616 - ====>Testing initial pretrained model...
+2026-12-12 21:45:06.044 | INFO     | federated_learning.fl_core:test:182 - → 使用YOLO原生评估方法（子进程 yolo val，隔离inference_mode）
+2026-12-12 21:45:06.045 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-12 21:45:06.067 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-12 21:45:06.068 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+2026-12-12 21:45:06.348 | INFO     | federated_learning.fl_core:test:202 - 评估前释放显存：allocated 0.07G / reserved 0.08G → 释放后 allocated 0.04G / reserved 0.04G
+2026-12-12 21:45:14.012 | INFO     | federated_learning.fl_core:test:314 - 📊 YOLO原生mAP@0.5: 0.01%
+2026-12-12 21:45:14.012 | INFO     | federated_learning.fl_core:test:315 -    mAP@0.5:0.95: 0.00%
+2026-12-12 21:45:14.012 | INFO     | federated_learning.fl_core:test:316 -    Precision: 0.09%
+2026-12-12 21:45:14.012 | INFO     | federated_learning.fl_core:test:317 -    Recall: 0.35%
+2026-12-12 21:45:14.013 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda:0) 被调用
+2026-12-12 21:45:14.049 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda:0
+2026-12-12 21:45:14.050 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda:0
+2026-12-12 21:45:15.047 | DEBUG    | federated_learning.models.yolo_wrapper:forward:551 - ✓ 已将criterion移到设备: cuda:0
+2026-12-12 21:45:15.048 | DEBUG    | federated_learning.models.yolo_wrapper:forward:558 - 模型参数: 366/366 需要梯度
+2026-12-12 21:45:37.054 | INFO     | federated_learning.fl_core:run_experiment:621 - ✓ 初始模型 - 📊 mAP@0.5: 0.01% | 损失: 547.7455
+2026-12-12 21:45:37.062 | INFO     | federated_learning.fl_core:run_experiment:695 - Loading checkpoint: checkpoints/label_flip_full_cycle_fedavg_r20x1.pt
+2026-12-12 21:45:37.264 | INFO     | federated_learning.fl_core:run_experiment:713 - >>checkpoint loaded: resume at round 45/50
+2026-12-12 21:45:37.264 | INFO     | federated_learning.fl_core:run_experiment:714 - ====>Global model training started...
+2026-12-12 21:45:37.620 | DEBUG    | federated_learning.fl_core:run_experiment:726 - | Global training round : 45/50 |
+2026-12-12 21:45:37.620 | INFO     | federated_learning.fl_core:run_experiment:728 - 选中 10 个客户端进行训练
+2026-12-12 21:45:37.620 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 1/10: Client 1 开始训练...
+2026-12-12 21:45:37.701 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 3: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:45:37.702 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 3 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:45:37.702 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.3150, threshold: 1.0
+2026-12-12 21:45:37.702 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:45:37.949 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=311, class_hist={0: 311}
+2026-12-12 21:45:37.950 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 3 with mapping(size=10)
+2026-12-12 21:45:38.000 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 3 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:45:42.073 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:45:43.601 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:45:43.602 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:45:43.602 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd73910>
+2026-12-12 21:45:43.602 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:46:01.432 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:46:01.681 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 3 - Epoch 1/1 完成 - 平均损失: 35.2735
+2026-12-12 21:46:01.682 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 3 训练完成！总损失: 35.2735
+2026-12-12 21:46:01.686 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:46:03.575 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 3 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:46:03.731 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 1/10: Client 1 训练完成 (损失: 35.2735)
+2026-12-12 21:46:03.732 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 2/10: Client 5 开始训练...
+2026-12-12 21:46:03.816 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 1: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:46:03.817 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 1 is not attacker, skipping label flip
+2026-12-12 21:46:03.857 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 1 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:46:05.631 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:46:05.888 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:46:05.888 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:46:05.888 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd70820>
+2026-12-12 21:46:05.888 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:46:22.736 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:46:23.009 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 1 - Epoch 1/1 完成 - 平均损失: 38.2633
+2026-12-12 21:46:23.010 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 1 训练完成！总损失: 38.2633
+2026-12-12 21:46:23.012 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:46:23.120 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 2/10: Client 5 训练完成 (损失: 38.2633)
+2026-12-12 21:46:23.121 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 3/10: Client 2 开始训练...
+2026-12-12 21:46:23.205 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 8: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:46:23.205 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 8 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:46:23.205 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.0380, threshold: 1.0
+2026-12-12 21:46:23.205 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:46:23.517 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=565, class_hist={0: 565}
+2026-12-12 21:46:23.518 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 8 with mapping(size=10)
+2026-12-12 21:46:23.560 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 8 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:46:26.419 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:46:26.637 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:46:26.637 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:46:26.638 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bd72da0>
+2026-12-12 21:46:26.638 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:46:43.782 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:46:44.051 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 8 - Epoch 1/1 完成 - 平均损失: 34.7815
+2026-12-12 21:46:44.051 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 8 训练完成！总损失: 34.7815
+2026-12-12 21:46:44.054 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:46:45.930 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 8 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:46:46.062 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 3/10: Client 2 训练完成 (损失: 34.7815)
+2026-12-12 21:46:46.064 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 4/10: Client 9 开始训练...
+2026-12-12 21:46:46.426 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 6: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:46:46.426 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 6 is not attacker, skipping label flip
+2026-12-12 21:46:46.470 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 6 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:46:48.045 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:46:48.308 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:46:48.308 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:46:48.308 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd84ac0>
+2026-12-12 21:46:48.309 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:47:05.424 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:47:05.584 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 6 - Epoch 1/1 完成 - 平均损失: 38.7067
+2026-12-12 21:47:05.584 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 6 训练完成！总损失: 38.7067
+2026-12-12 21:47:05.587 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:47:05.706 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 4/10: Client 9 训练完成 (损失: 38.7067)
+2026-12-12 21:47:05.707 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 5/10: Client 10 开始训练...
+2026-12-12 21:47:05.788 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 4: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:47:05.789 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 4 is not attacker, skipping label flip
+2026-12-12 21:47:05.829 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 4 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:47:08.010 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:47:08.255 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:47:08.256 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:47:08.256 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bc16170>
+2026-12-12 21:47:08.256 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:47:24.715 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:47:24.934 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 4 - Epoch 1/1 完成 - 平均损失: 37.7362
+2026-12-12 21:47:24.934 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 4 训练完成！总损失: 37.7362
+2026-12-12 21:47:24.937 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:47:25.095 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 5/10: Client 10 训练完成 (损失: 37.7362)
+2026-12-12 21:47:25.096 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 6/10: Client 3 开始训练...
+2026-12-12 21:47:25.176 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 5: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:47:25.176 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 5 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:47:25.176 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.5689, threshold: 1.0
+2026-12-12 21:47:25.176 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:47:25.484 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=197, class_hist={0: 197}
+2026-12-12 21:47:25.485 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 5 with mapping(size=10)
+2026-12-12 21:47:25.526 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 5 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:47:28.419 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:47:28.634 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:47:28.635 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:47:28.635 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ff9e080>
+2026-12-12 21:47:28.635 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:47:45.922 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:47:46.130 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 5 - Epoch 1/1 完成 - 平均损失: 35.5899
+2026-12-12 21:47:46.131 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 5 训练完成！总损失: 35.5899
+2026-12-12 21:47:46.134 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:47:47.879 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 5 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:47:48.010 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 6/10: Client 3 训练完成 (损失: 35.5899)
+2026-12-12 21:47:48.011 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 7/10: Client 6 开始训练...
+2026-12-12 21:47:48.089 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 10: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:47:48.089 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 10 is not attacker, skipping label flip
+2026-12-12 21:47:48.129 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 10 开始训练: 40 batches, 1 epoch(s)
+2026-12-12 21:47:50.326 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 2% (1/40)
+2026-12-12 21:47:50.551 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:47:50.551 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:47:50.551 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ffb47f0>
+2026-12-12 21:47:50.551 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:48:06.678 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 100% (40/40)
+2026-12-12 21:48:07.102 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 10 - Epoch 1/1 完成 - 平均损失: 39.0609
+2026-12-12 21:48:07.103 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 10 训练完成！总损失: 39.0609
+2026-12-12 21:48:07.105 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 40 个总步数）
+2026-12-12 21:48:07.227 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 7/10: Client 6 训练完成 (损失: 39.0609)
+2026-12-12 21:48:07.228 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 8/10: Client 7 开始训练...
+2026-12-12 21:48:07.315 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 2: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:48:07.315 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 2 is not attacker, skipping label flip
+2026-12-12 21:48:07.357 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 2 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:48:08.846 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:48:09.053 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:48:09.054 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:48:09.054 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f6446ff9de0>
+2026-12-12 21:48:09.054 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:48:25.905 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:48:26.126 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 2 - Epoch 1/1 完成 - 平均损失: 38.7768
+2026-12-12 21:48:26.126 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 2 训练完成！总损失: 38.7768
+2026-12-12 21:48:26.129 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:48:26.246 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 8/10: Client 7 训练完成 (损失: 38.7768)
+2026-12-12 21:48:26.247 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 9/10: Client 8 开始训练...
+2026-12-12 21:48:26.622 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 7: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:48:26.623 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 7 is not attacker, skipping label flip
+2026-12-12 21:48:26.663 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 7 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:48:28.539 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:48:28.800 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:48:28.801 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:48:28.801 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fe62920>
+2026-12-12 21:48:28.801 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:48:45.507 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:48:45.672 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 7 - Epoch 1/1 完成 - 平均损失: 38.5352
+2026-12-12 21:48:45.673 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 7 训练完成！总损失: 38.5352
+2026-12-12 21:48:45.676 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:48:45.821 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 9/10: Client 8 训练完成 (损失: 38.5352)
+2026-12-12 21:48:45.822 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 10/10: Client 4 开始训练...
+2026-12-12 21:48:45.909 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 9: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:48:45.909 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 9 is not attacker, skipping label flip
+2026-12-12 21:48:45.949 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 9 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:48:47.417 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:48:47.665 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:48:47.665 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:48:47.669 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ff9eb90>
+2026-12-12 21:48:47.670 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:49:18.485 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:49:18.691 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 9 - Epoch 1/1 完成 - 平均损失: 39.0306
+2026-12-12 21:49:18.691 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 9 训练完成！总损失: 39.0306
+2026-12-12 21:49:18.695 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:49:18.833 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 10/10: Client 4 训练完成 (损失: 39.0306)
+2026-12-12 21:49:18.835 | INFO     | federated_learning.fl_core:run_experiment:760 - ✓ 所有客户端训练完成！平均损失: 37.5755
+2026-12-12 21:49:18.835 | INFO     | federated_learning.fl_core:run_experiment:761 - 开始聚合参数...
+2026-12-12 21:49:18.836 | INFO     | federated_learning.fl_core:run_experiment:850 - 开始聚合 10 个客户端权重...
+2026-12-12 21:49:18.929 | INFO     | federated_learning.fl_core:run_experiment:861 - 聚合完成（纯 FedAvg，FedAvgM 未启用）
+2026-12-12 21:49:18.992 | INFO     | federated_learning.fl_core:run_experiment:961 - 开始测试全局模型（Round 45/50）...
+2026-12-12 21:49:19.536 | INFO     | federated_learning.fl_core:test:182 - → 使用YOLO原生评估方法（子进程 yolo val，隔离inference_mode）
+2026-12-12 21:49:19.537 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-12 21:49:19.561 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-12 21:49:19.562 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+2026-12-12 21:49:19.874 | INFO     | federated_learning.fl_core:test:202 - 评估前释放显存：allocated 0.55G / reserved 0.79G → 释放后 allocated 0.51G / reserved 0.77G
+2026-12-12 21:49:27.694 | INFO     | federated_learning.fl_core:test:314 - 📊 YOLO原生mAP@0.5: 31.33%
+2026-12-12 21:49:27.694 | INFO     | federated_learning.fl_core:test:315 -    mAP@0.5:0.95: 19.17%
+2026-12-12 21:49:27.695 | INFO     | federated_learning.fl_core:test:316 -    Precision: 45.91%
+2026-12-12 21:49:27.695 | INFO     | federated_learning.fl_core:test:317 -    Recall: 35.49%
+2026-12-12 21:49:27.695 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda:0) 被调用
+2026-12-12 21:49:27.718 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda:0
+2026-12-12 21:49:27.718 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda:0
+2026-12-12 21:49:49.404 | INFO     | federated_learning.fl_core:run_experiment:965 - ✓ Round 45/50 - 📊 mAP@0.5: 31.33% | 损失: 171.3738
+2026-12-12 21:49:49.406 | INFO     | federated_learning.fl_core:run_experiment:1029 - Backdoor ASR 0.0
+2026-12-12 21:49:49.929 | INFO     | federated_learning.fl_core:run_experiment:1062 - ✓ checkpoint saved: checkpoints/label_flip_full_cycle_fedavg_r20x1.pt (round 45)
+2026-12-12 21:49:50.265 | DEBUG    | federated_learning.fl_core:test_label_predictions:563 - Skipping label predictions for detection task
+2026-12-12 21:49:50.488 | DEBUG    | federated_learning.fl_core:run_experiment:726 - | Global training round : 46/50 |
+2026-12-12 21:49:50.488 | INFO     | federated_learning.fl_core:run_experiment:728 - 选中 10 个客户端进行训练
+2026-12-12 21:49:50.489 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 1/10: Client 3 开始训练...
+2026-12-12 21:49:50.571 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 5: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:49:50.571 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 5 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:49:50.571 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.6463, threshold: 1.0
+2026-12-12 21:49:50.571 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:49:50.894 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=197, class_hist={0: 197}
+2026-12-12 21:49:50.894 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 5 with mapping(size=10)
+2026-12-12 21:49:50.936 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 5 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:49:53.504 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:49:54.025 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:49:54.025 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:49:54.025 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bf70970>
+2026-12-12 21:49:54.026 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:50:11.256 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:50:11.458 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 5 - Epoch 1/1 完成 - 平均损失: 37.6455
+2026-12-12 21:50:11.459 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 5 训练完成！总损失: 37.6455
+2026-12-12 21:50:11.462 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:50:13.435 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 5 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:50:13.707 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 1/10: Client 3 训练完成 (损失: 37.6455)
+2026-12-12 21:50:13.708 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 2/10: Client 4 开始训练...
+2026-12-12 21:50:13.789 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 9: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:50:13.790 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 9 is not attacker, skipping label flip
+2026-12-12 21:50:13.831 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 9 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:50:15.962 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:50:30.360 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:50:30.361 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:50:30.361 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fe8f3d0>
+2026-12-12 21:50:30.362 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:50:47.265 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:50:47.446 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 9 - Epoch 1/1 完成 - 平均损失: 36.6275
+2026-12-12 21:50:47.446 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 9 训练完成！总损失: 36.6275
+2026-12-12 21:50:47.449 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:50:47.588 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 2/10: Client 4 训练完成 (损失: 36.6275)
+2026-12-12 21:50:47.589 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 3/10: Client 10 开始训练...
+2026-12-12 21:50:47.673 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 4: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:50:47.673 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 4 is not attacker, skipping label flip
+2026-12-12 21:50:47.714 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 4 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:50:49.469 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:50:49.698 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:50:49.698 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:50:49.698 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bbcda50>
+2026-12-12 21:50:49.699 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:51:06.250 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:51:06.380 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 4 - Epoch 1/1 完成 - 平均损失: 36.0741
+2026-12-12 21:51:06.380 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 4 训练完成！总损失: 36.0741
+2026-12-12 21:51:06.383 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:51:06.519 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 3/10: Client 10 训练完成 (损失: 36.0741)
+2026-12-12 21:51:06.519 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 4/10: Client 5 开始训练...
+2026-12-12 21:51:06.597 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 1: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:51:06.598 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 1 is not attacker, skipping label flip
+2026-12-12 21:51:06.637 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 1 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:51:08.536 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:51:08.752 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:51:08.752 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:51:08.752 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fe02d70>
+2026-12-12 21:51:08.752 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:51:25.596 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:51:25.827 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 1 - Epoch 1/1 完成 - 平均损失: 36.2567
+2026-12-12 21:51:25.828 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 1 训练完成！总损失: 36.2567
+2026-12-12 21:51:25.831 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:51:25.954 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 4/10: Client 5 训练完成 (损失: 36.2567)
+2026-12-12 21:51:25.955 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 5/10: Client 7 开始训练...
+2026-12-12 21:51:26.037 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 2: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:51:26.037 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 2 is not attacker, skipping label flip
+2026-12-12 21:51:26.349 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 2 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:51:28.070 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:51:28.299 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:51:28.299 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:51:28.300 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643be9b5b0>
+2026-12-12 21:51:28.300 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:51:45.277 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:51:45.539 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 2 - Epoch 1/1 完成 - 平均损失: 36.7023
+2026-12-12 21:51:45.539 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 2 训练完成！总损失: 36.7023
+2026-12-12 21:51:45.542 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:51:45.672 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 5/10: Client 7 训练完成 (损失: 36.7023)
+2026-12-12 21:51:45.673 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 6/10: Client 6 开始训练...
+2026-12-12 21:51:45.756 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 10: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:51:45.757 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 10 is not attacker, skipping label flip
+2026-12-12 21:51:45.803 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 10 开始训练: 40 batches, 1 epoch(s)
+2026-12-12 21:51:48.134 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 2% (1/40)
+2026-12-12 21:51:48.333 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:51:48.333 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:51:48.334 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fe62fb0>
+2026-12-12 21:51:48.334 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:52:04.636 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 100% (40/40)
+2026-12-12 21:52:05.024 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 10 - Epoch 1/1 完成 - 平均损失: 37.3988
+2026-12-12 21:52:05.025 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 10 训练完成！总损失: 37.3988
+2026-12-12 21:52:05.029 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 40 个总步数）
+2026-12-12 21:52:05.175 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 6/10: Client 6 训练完成 (损失: 37.3988)
+2026-12-12 21:52:05.176 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 7/10: Client 9 开始训练...
+2026-12-12 21:52:05.258 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 6: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:52:05.258 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 6 is not attacker, skipping label flip
+2026-12-12 21:52:05.304 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 6 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:52:07.202 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:52:07.406 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:52:07.406 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:52:07.407 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bc15de0>
+2026-12-12 21:52:07.407 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:52:24.362 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:52:24.509 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 6 - Epoch 1/1 完成 - 平均损失: 36.8251
+2026-12-12 21:52:24.509 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 6 训练完成！总损失: 36.8251
+2026-12-12 21:52:24.513 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:52:24.643 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 7/10: Client 9 训练完成 (损失: 36.8251)
+2026-12-12 21:52:24.644 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 8/10: Client 1 开始训练...
+2026-12-12 21:52:24.728 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 3: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:52:24.728 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 3 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:52:24.728 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.3105, threshold: 1.0
+2026-12-12 21:52:24.728 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:52:24.964 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=311, class_hist={0: 311}
+2026-12-12 21:52:24.964 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 3 with mapping(size=10)
+2026-12-12 21:52:25.009 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 3 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:52:27.727 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:52:27.934 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:52:27.934 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:52:27.935 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fe133d0>
+2026-12-12 21:52:27.935 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:52:44.986 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:52:45.150 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 3 - Epoch 1/1 完成 - 平均损失: 38.6153
+2026-12-12 21:52:45.150 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 3 训练完成！总损失: 38.6153
+2026-12-12 21:52:45.154 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:52:47.033 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 3 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:52:47.169 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 8/10: Client 1 训练完成 (损失: 38.6153)
+2026-12-12 21:52:47.170 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 9/10: Client 8 开始训练...
+2026-12-12 21:52:47.250 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 7: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:52:47.251 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 7 is not attacker, skipping label flip
+2026-12-12 21:52:47.292 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 7 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:52:49.325 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:52:49.556 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:52:49.557 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:52:49.557 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bce8220>
+2026-12-12 21:52:49.557 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:53:06.379 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:53:06.547 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 7 - Epoch 1/1 完成 - 平均损失: 36.2545
+2026-12-12 21:53:06.547 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 7 训练完成！总损失: 36.2545
+2026-12-12 21:53:06.550 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:53:06.703 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 9/10: Client 8 训练完成 (损失: 36.2545)
+2026-12-12 21:53:06.704 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 10/10: Client 2 开始训练...
+2026-12-12 21:53:07.098 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 8: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:53:07.098 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 8 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:53:07.099 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.7541, threshold: 1.0
+2026-12-12 21:53:07.099 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:53:07.371 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=565, class_hist={0: 565}
+2026-12-12 21:53:07.371 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 8 with mapping(size=10)
+2026-12-12 21:53:07.416 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 8 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:53:10.145 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:53:10.348 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:53:10.349 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:53:10.349 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ff4c580>
+2026-12-12 21:53:10.349 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:53:27.385 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:53:27.577 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 8 - Epoch 1/1 完成 - 平均损失: 37.5017
+2026-12-12 21:53:27.578 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 8 训练完成！总损失: 37.5017
+2026-12-12 21:53:27.582 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:53:29.502 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 8 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:53:29.645 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 10/10: Client 2 训练完成 (损失: 37.5017)
+2026-12-12 21:53:29.647 | INFO     | federated_learning.fl_core:run_experiment:760 - ✓ 所有客户端训练完成！平均损失: 36.9901
+2026-12-12 21:53:29.647 | INFO     | federated_learning.fl_core:run_experiment:761 - 开始聚合参数...
+2026-12-12 21:53:29.647 | INFO     | federated_learning.fl_core:run_experiment:850 - 开始聚合 10 个客户端权重...
+2026-12-12 21:53:29.730 | INFO     | federated_learning.fl_core:run_experiment:861 - 聚合完成（纯 FedAvg，FedAvgM 未启用）
+2026-12-12 21:53:29.801 | INFO     | federated_learning.fl_core:run_experiment:961 - 开始测试全局模型（Round 46/50）...
+2026-12-12 21:53:30.513 | INFO     | federated_learning.fl_core:test:182 - → 使用YOLO原生评估方法（子进程 yolo val，隔离inference_mode）
+2026-12-12 21:53:30.515 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-12 21:53:30.547 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-12 21:53:30.547 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+2026-12-12 21:53:30.933 | INFO     | federated_learning.fl_core:test:202 - 评估前释放显存：allocated 0.55G / reserved 0.79G → 释放后 allocated 0.55G / reserved 0.79G
+2026-12-12 21:53:38.831 | INFO     | federated_learning.fl_core:test:314 - 📊 YOLO原生mAP@0.5: 28.43%
+2026-12-12 21:53:38.831 | INFO     | federated_learning.fl_core:test:315 -    mAP@0.5:0.95: 16.98%
+2026-12-12 21:53:38.831 | INFO     | federated_learning.fl_core:test:316 -    Precision: 44.04%
+2026-12-12 21:53:38.832 | INFO     | federated_learning.fl_core:test:317 -    Recall: 32.96%
+2026-12-12 21:53:38.832 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda:0) 被调用
+2026-12-12 21:53:38.857 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda:0
+2026-12-12 21:53:38.858 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda:0
+2026-12-12 21:54:00.509 | INFO     | federated_learning.fl_core:run_experiment:965 - ✓ Round 46/50 - 📊 mAP@0.5: 28.43% | 损失: 199.0220
+2026-12-12 21:54:00.510 | INFO     | federated_learning.fl_core:run_experiment:1029 - Backdoor ASR 0.0
+2026-12-12 21:54:01.127 | INFO     | federated_learning.fl_core:run_experiment:1062 - ✓ checkpoint saved: checkpoints/label_flip_full_cycle_fedavg_r20x1.pt (round 46)
+2026-12-12 21:54:01.424 | DEBUG    | federated_learning.fl_core:test_label_predictions:563 - Skipping label predictions for detection task
+2026-12-12 21:54:01.614 | DEBUG    | federated_learning.fl_core:run_experiment:726 - | Global training round : 47/50 |
+2026-12-12 21:54:01.615 | INFO     | federated_learning.fl_core:run_experiment:728 - 选中 10 个客户端进行训练
+2026-12-12 21:54:01.615 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 1/10: Client 5 开始训练...
+2026-12-12 21:54:01.693 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 1: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:54:01.693 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 1 is not attacker, skipping label flip
+2026-12-12 21:54:01.734 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 1 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:54:03.343 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:54:03.558 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:54:03.559 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:54:03.559 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd038e0>
+2026-12-12 21:54:03.559 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:54:20.680 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:54:20.870 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 1 - Epoch 1/1 完成 - 平均损失: 37.8976
+2026-12-12 21:54:20.871 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 1 训练完成！总损失: 37.8976
+2026-12-12 21:54:20.874 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:54:21.017 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 1/10: Client 5 训练完成 (损失: 37.8976)
+2026-12-12 21:54:21.018 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 2/10: Client 8 开始训练...
+2026-12-12 21:54:21.102 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 7: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:54:21.102 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 7 is not attacker, skipping label flip
+2026-12-12 21:54:21.144 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 7 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:54:22.900 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:54:23.130 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:54:23.130 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:54:23.130 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ff4e410>
+2026-12-12 21:54:23.131 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:54:39.951 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:54:40.111 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 7 - Epoch 1/1 完成 - 平均损失: 37.4093
+2026-12-12 21:54:40.112 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 7 训练完成！总损失: 37.4093
+2026-12-12 21:54:40.115 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:54:40.250 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 2/10: Client 8 训练完成 (损失: 37.4093)
+2026-12-12 21:54:40.251 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 3/10: Client 3 开始训练...
+2026-12-12 21:54:40.331 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 5: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:54:40.331 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 5 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:54:40.331 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.7336, threshold: 1.0
+2026-12-12 21:54:40.331 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:54:40.650 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=197, class_hist={0: 197}
+2026-12-12 21:54:40.651 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 5 with mapping(size=10)
+2026-12-12 21:54:40.695 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 5 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:54:42.912 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:54:43.130 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:54:43.131 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:54:43.131 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bc160b0>
+2026-12-12 21:54:43.131 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:55:00.681 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:55:00.876 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 5 - Epoch 1/1 完成 - 平均损失: 34.7280
+2026-12-12 21:55:00.877 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 5 训练完成！总损失: 34.7280
+2026-12-12 21:55:00.880 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:55:02.728 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 5 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:55:02.872 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 3/10: Client 3 训练完成 (损失: 34.7280)
+2026-12-12 21:55:02.873 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 4/10: Client 4 开始训练...
+2026-12-12 21:55:02.953 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 9: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:55:02.953 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 9 is not attacker, skipping label flip
+2026-12-12 21:55:02.995 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 9 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:55:04.851 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:55:05.038 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:55:05.039 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:55:05.039 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643be4a200>
+2026-12-12 21:55:05.039 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:55:36.036 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:55:36.234 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 9 - Epoch 1/1 完成 - 平均损失: 38.3242
+2026-12-12 21:55:36.234 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 9 训练完成！总损失: 38.3242
+2026-12-12 21:55:36.237 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:55:36.373 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 4/10: Client 4 训练完成 (损失: 38.3242)
+2026-12-12 21:55:36.374 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 5/10: Client 10 开始训练...
+2026-12-12 21:55:36.469 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 4: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:55:36.470 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 4 is not attacker, skipping label flip
+2026-12-12 21:55:36.803 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 4 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:55:38.516 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:55:38.719 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:55:38.719 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:55:38.720 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bd70df0>
+2026-12-12 21:55:38.720 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:55:55.357 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:55:55.498 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 4 - Epoch 1/1 完成 - 平均损失: 37.2187
+2026-12-12 21:55:55.498 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 4 训练完成！总损失: 37.2187
+2026-12-12 21:55:55.501 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:55:55.635 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 5/10: Client 10 训练完成 (损失: 37.2187)
+2026-12-12 21:55:55.636 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 6/10: Client 1 开始训练...
+2026-12-12 21:55:55.718 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 3: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:55:55.718 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 3 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:55:55.718 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.0590, threshold: 1.0
+2026-12-12 21:55:55.718 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:55:55.983 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=311, class_hist={0: 311}
+2026-12-12 21:55:55.983 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 3 with mapping(size=10)
+2026-12-12 21:55:56.028 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 3 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:55:58.411 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:55:58.651 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:55:58.651 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:55:58.651 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643be6ffd0>
+2026-12-12 21:55:58.652 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:56:15.692 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:56:15.848 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 3 - Epoch 1/1 完成 - 平均损失: 35.6166
+2026-12-12 21:56:15.849 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 3 训练完成！总损失: 35.6166
+2026-12-12 21:56:15.852 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:56:17.841 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 3 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:56:17.995 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 6/10: Client 1 训练完成 (损失: 35.6166)
+2026-12-12 21:56:17.997 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 7/10: Client 7 开始训练...
+2026-12-12 21:56:18.085 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 2: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:56:18.085 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 2 is not attacker, skipping label flip
+2026-12-12 21:56:18.138 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 2 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:56:19.789 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:56:20.099 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:56:20.100 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:56:20.101 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bd44610>
+2026-12-12 21:56:20.102 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:56:37.024 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:56:37.234 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 2 - Epoch 1/1 完成 - 平均损失: 37.7332
+2026-12-12 21:56:37.235 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 2 训练完成！总损失: 37.7332
+2026-12-12 21:56:37.238 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:56:37.386 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 7/10: Client 7 训练完成 (损失: 37.7332)
+2026-12-12 21:56:37.388 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 8/10: Client 9 开始训练...
+2026-12-12 21:56:37.468 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 6: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:56:37.469 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 6 is not attacker, skipping label flip
+2026-12-12 21:56:37.512 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 6 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:56:39.548 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:56:39.794 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:56:39.794 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:56:39.794 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ff8f790>
+2026-12-12 21:56:39.794 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:56:56.838 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:56:57.021 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 6 - Epoch 1/1 完成 - 平均损失: 38.1233
+2026-12-12 21:56:57.021 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 6 训练完成！总损失: 38.1233
+2026-12-12 21:56:57.024 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:56:57.147 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 8/10: Client 9 训练完成 (损失: 38.1233)
+2026-12-12 21:56:57.148 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 9/10: Client 6 开始训练...
+2026-12-12 21:56:57.233 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 10: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:56:57.233 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 10 is not attacker, skipping label flip
+2026-12-12 21:56:57.276 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 10 开始训练: 40 batches, 1 epoch(s)
+2026-12-12 21:56:58.874 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 2% (1/40)
+2026-12-12 21:56:59.150 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:56:59.150 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:56:59.150 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ff4c280>
+2026-12-12 21:56:59.151 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:57:15.594 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 100% (40/40)
+2026-12-12 21:57:16.000 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 10 - Epoch 1/1 完成 - 平均损失: 38.5303
+2026-12-12 21:57:16.000 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 10 训练完成！总损失: 38.5303
+2026-12-12 21:57:16.003 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 40 个总步数）
+2026-12-12 21:57:16.130 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 9/10: Client 6 训练完成 (损失: 38.5303)
+2026-12-12 21:57:16.132 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 10/10: Client 2 开始训练...
+2026-12-12 21:57:16.227 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 8: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:57:16.228 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 8 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:57:16.228 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.5862, threshold: 1.0
+2026-12-12 21:57:16.228 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:57:16.512 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=565, class_hist={0: 565}
+2026-12-12 21:57:16.513 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 8 with mapping(size=10)
+2026-12-12 21:57:16.880 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 8 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:57:18.950 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:57:19.153 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:57:19.153 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:57:19.153 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fe030a0>
+2026-12-12 21:57:19.154 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:57:36.233 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:57:36.423 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 8 - Epoch 1/1 完成 - 平均损失: 34.1795
+2026-12-12 21:57:36.423 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 8 训练完成！总损失: 34.1795
+2026-12-12 21:57:36.426 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:57:38.339 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 8 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:57:38.479 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 10/10: Client 2 训练完成 (损失: 34.1795)
+2026-12-12 21:57:38.480 | INFO     | federated_learning.fl_core:run_experiment:760 - ✓ 所有客户端训练完成！平均损失: 36.9761
+2026-12-12 21:57:38.481 | INFO     | federated_learning.fl_core:run_experiment:761 - 开始聚合参数...
+2026-12-12 21:57:38.481 | INFO     | federated_learning.fl_core:run_experiment:850 - 开始聚合 10 个客户端权重...
+2026-12-12 21:57:38.571 | INFO     | federated_learning.fl_core:run_experiment:861 - 聚合完成（纯 FedAvg，FedAvgM 未启用）
+2026-12-12 21:57:38.636 | INFO     | federated_learning.fl_core:run_experiment:961 - 开始测试全局模型（Round 47/50）...
+2026-12-12 21:57:39.218 | INFO     | federated_learning.fl_core:test:182 - → 使用YOLO原生评估方法（子进程 yolo val，隔离inference_mode）
+2026-12-12 21:57:39.220 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-12 21:57:39.248 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-12 21:57:39.248 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+2026-12-12 21:57:39.529 | INFO     | federated_learning.fl_core:test:202 - 评估前释放显存：allocated 0.55G / reserved 0.79G → 释放后 allocated 0.55G / reserved 0.79G
+2026-12-12 21:57:47.386 | INFO     | federated_learning.fl_core:test:314 - 📊 YOLO原生mAP@0.5: 31.77%
+2026-12-12 21:57:47.387 | INFO     | federated_learning.fl_core:test:315 -    mAP@0.5:0.95: 19.24%
+2026-12-12 21:57:47.387 | INFO     | federated_learning.fl_core:test:316 -    Precision: 45.99%
+2026-12-12 21:57:47.387 | INFO     | federated_learning.fl_core:test:317 -    Recall: 35.89%
+2026-12-12 21:57:47.387 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda:0) 被调用
+2026-12-12 21:57:47.410 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda:0
+2026-12-12 21:57:47.410 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda:0
+2026-12-12 21:58:09.448 | INFO     | federated_learning.fl_core:run_experiment:965 - ✓ Round 47/50 - 📊 mAP@0.5: 31.77% | 损失: 170.9900
+2026-12-12 21:58:09.449 | INFO     | federated_learning.fl_core:run_experiment:1029 - Backdoor ASR 0.0
+2026-12-12 21:58:10.214 | INFO     | federated_learning.fl_core:run_experiment:1062 - ✓ checkpoint saved: checkpoints/label_flip_full_cycle_fedavg_r20x1.pt (round 47)
+2026-12-12 21:58:10.517 | DEBUG    | federated_learning.fl_core:test_label_predictions:563 - Skipping label predictions for detection task
+2026-12-12 21:58:10.711 | DEBUG    | federated_learning.fl_core:run_experiment:726 - | Global training round : 48/50 |
+2026-12-12 21:58:10.711 | INFO     | federated_learning.fl_core:run_experiment:728 - 选中 10 个客户端进行训练
+2026-12-12 21:58:10.712 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 1/10: Client 4 开始训练...
+2026-12-12 21:58:10.795 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 9: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:58:10.795 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 9 is not attacker, skipping label flip
+2026-12-12 21:58:10.834 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 9 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:58:12.491 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:58:12.852 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:58:12.853 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:58:12.853 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ffb4700>
+2026-12-12 21:58:12.853 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:58:41.054 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:58:41.227 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 9 - Epoch 1/1 完成 - 平均损失: 36.3784
+2026-12-12 21:58:41.228 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 9 训练完成！总损失: 36.3784
+2026-12-12 21:58:41.231 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:58:41.370 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 1/10: Client 4 训练完成 (损失: 36.3784)
+2026-12-12 21:58:41.371 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 2/10: Client 2 开始训练...
+2026-12-12 21:58:41.453 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 8: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:58:41.454 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 8 is attacker, checking malicious_behavior_rate...
+2026-12-12 21:58:41.454 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.3778, threshold: 1.0
+2026-12-12 21:58:41.454 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 21:58:41.730 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=565, class_hist={0: 565}
+2026-12-12 21:58:41.731 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 8 with mapping(size=10)
+2026-12-12 21:58:41.772 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 8 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:58:44.610 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:58:44.833 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:58:44.833 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:58:44.834 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd72e30>
+2026-12-12 21:58:44.834 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:59:01.926 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:59:02.135 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 8 - Epoch 1/1 完成 - 平均损失: 37.4913
+2026-12-12 21:59:02.135 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 8 训练完成！总损失: 37.4913
+2026-12-12 21:59:02.138 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:59:03.988 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 8 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 21:59:04.142 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 2/10: Client 2 训练完成 (损失: 37.4913)
+2026-12-12 21:59:04.143 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 3/10: Client 7 开始训练...
+2026-12-12 21:59:04.223 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 2: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:59:04.223 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 2 is not attacker, skipping label flip
+2026-12-12 21:59:04.262 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 2 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:59:06.432 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:59:06.648 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:59:06.648 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:59:06.649 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ffc9300>
+2026-12-12 21:59:06.649 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:59:23.424 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:59:23.624 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 2 - Epoch 1/1 完成 - 平均损失: 36.0265
+2026-12-12 21:59:23.624 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 2 训练完成！总损失: 36.0265
+2026-12-12 21:59:23.627 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:59:23.767 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 3/10: Client 7 训练完成 (损失: 36.0265)
+2026-12-12 21:59:23.768 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 4/10: Client 5 开始训练...
+2026-12-12 21:59:23.862 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 1: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:59:23.863 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 1 is not attacker, skipping label flip
+2026-12-12 21:59:23.903 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 1 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 21:59:26.236 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 2% (1/41)
+2026-12-12 21:59:26.449 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:59:26.449 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:59:26.450 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd00e50>
+2026-12-12 21:59:26.450 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 21:59:43.355 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 100% (41/41)
+2026-12-12 21:59:43.562 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 1 - Epoch 1/1 完成 - 平均损失: 36.0643
+2026-12-12 21:59:43.563 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 1 训练完成！总损失: 36.0643
+2026-12-12 21:59:43.566 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 21:59:43.701 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 4/10: Client 5 训练完成 (损失: 36.0643)
+2026-12-12 21:59:43.702 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 5/10: Client 6 开始训练...
+2026-12-12 21:59:43.789 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 10: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 21:59:43.789 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 10 is not attacker, skipping label flip
+2026-12-12 21:59:44.081 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 10 开始训练: 40 batches, 1 epoch(s)
+2026-12-12 21:59:46.028 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 2% (1/40)
+2026-12-12 21:59:46.258 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 21:59:46.258 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 21:59:46.258 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643be6f0d0>
+2026-12-12 21:59:46.258 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:00:02.395 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 100% (40/40)
+2026-12-12 22:00:02.810 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 10 - Epoch 1/1 完成 - 平均损失: 36.7627
+2026-12-12 22:00:02.810 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 10 训练完成！总损失: 36.7627
+2026-12-12 22:00:02.813 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 40 个总步数）
+2026-12-12 22:00:02.946 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 5/10: Client 6 训练完成 (损失: 36.7627)
+2026-12-12 22:00:02.947 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 6/10: Client 8 开始训练...
+2026-12-12 22:00:03.032 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 7: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:00:03.032 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 7 is not attacker, skipping label flip
+2026-12-12 22:00:03.072 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 7 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:00:04.623 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:00:04.813 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:00:04.813 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:00:04.814 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ffefdc0>
+2026-12-12 22:00:04.814 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:00:21.923 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:00:22.076 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 7 - Epoch 1/1 完成 - 平均损失: 35.8135
+2026-12-12 22:00:22.076 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 7 训练完成！总损失: 35.8135
+2026-12-12 22:00:22.079 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:00:22.216 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 6/10: Client 8 训练完成 (损失: 35.8135)
+2026-12-12 22:00:22.219 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 7/10: Client 9 开始训练...
+2026-12-12 22:00:22.313 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 6: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:00:22.313 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 6 is not attacker, skipping label flip
+2026-12-12 22:00:22.352 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 6 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:00:23.939 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:00:24.122 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:00:24.123 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:00:24.123 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd99c30>
+2026-12-12 22:00:24.123 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:00:41.173 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:00:41.330 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 6 - Epoch 1/1 完成 - 平均损失: 36.3905
+2026-12-12 22:00:41.331 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 6 训练完成！总损失: 36.3905
+2026-12-12 22:00:41.334 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:00:41.464 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 7/10: Client 9 训练完成 (损失: 36.3905)
+2026-12-12 22:00:41.465 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 8/10: Client 3 开始训练...
+2026-12-12 22:00:41.547 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 5: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:00:41.547 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 5 is attacker, checking malicious_behavior_rate...
+2026-12-12 22:00:41.547 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.1697, threshold: 1.0
+2026-12-12 22:00:41.547 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 22:00:41.837 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=197, class_hist={0: 197}
+2026-12-12 22:00:41.837 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 5 with mapping(size=10)
+2026-12-12 22:00:41.880 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 5 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:00:44.269 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:00:44.490 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:00:44.491 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:00:44.491 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f652c724c10>
+2026-12-12 22:00:44.491 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:01:01.816 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:01:01.986 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 5 - Epoch 1/1 完成 - 平均损失: 36.9962
+2026-12-12 22:01:01.986 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 5 训练完成！总损失: 36.9962
+2026-12-12 22:01:01.989 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:01:03.771 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 5 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 22:01:03.918 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 8/10: Client 3 训练完成 (损失: 36.9962)
+2026-12-12 22:01:03.919 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 9/10: Client 1 开始训练...
+2026-12-12 22:01:03.998 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 3: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:01:03.998 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 3 is attacker, checking malicious_behavior_rate...
+2026-12-12 22:01:03.998 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.3549, threshold: 1.0
+2026-12-12 22:01:03.998 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 22:01:04.216 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=311, class_hist={0: 311}
+2026-12-12 22:01:04.216 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 3 with mapping(size=10)
+2026-12-12 22:01:04.258 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 3 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:01:06.513 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:01:06.737 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:01:06.737 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:01:06.737 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ff9e860>
+2026-12-12 22:01:06.738 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:01:23.764 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:01:23.928 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 3 - Epoch 1/1 完成 - 平均损失: 38.1496
+2026-12-12 22:01:23.929 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 3 训练完成！总损失: 38.1496
+2026-12-12 22:01:23.932 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:01:26.093 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 3 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 22:01:26.229 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 9/10: Client 1 训练完成 (损失: 38.1496)
+2026-12-12 22:01:26.230 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 10/10: Client 10 开始训练...
+2026-12-12 22:01:26.308 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 4: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:01:26.308 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 4 is not attacker, skipping label flip
+2026-12-12 22:01:26.355 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 4 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:01:28.122 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:01:28.316 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:01:28.316 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:01:28.317 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f652c974550>
+2026-12-12 22:01:28.317 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:01:44.803 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:01:44.937 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 4 - Epoch 1/1 完成 - 平均损失: 36.3005
+2026-12-12 22:01:44.938 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 4 训练完成！总损失: 36.3005
+2026-12-12 22:01:44.941 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:01:45.065 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 10/10: Client 10 训练完成 (损失: 36.3005)
+2026-12-12 22:01:45.066 | INFO     | federated_learning.fl_core:run_experiment:760 - ✓ 所有客户端训练完成！平均损失: 36.6374
+2026-12-12 22:01:45.067 | INFO     | federated_learning.fl_core:run_experiment:761 - 开始聚合参数...
+2026-12-12 22:01:45.067 | INFO     | federated_learning.fl_core:run_experiment:850 - 开始聚合 10 个客户端权重...
+2026-12-12 22:01:45.139 | INFO     | federated_learning.fl_core:run_experiment:861 - 聚合完成（纯 FedAvg，FedAvgM 未启用）
+2026-12-12 22:01:45.207 | INFO     | federated_learning.fl_core:run_experiment:961 - 开始测试全局模型（Round 48/50）...
+2026-12-12 22:01:45.789 | INFO     | federated_learning.fl_core:test:182 - → 使用YOLO原生评估方法（子进程 yolo val，隔离inference_mode）
+2026-12-12 22:01:45.790 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-12 22:01:45.814 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-12 22:01:45.815 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+2026-12-12 22:01:46.104 | INFO     | federated_learning.fl_core:test:202 - 评估前释放显存：allocated 0.55G / reserved 0.75G → 释放后 allocated 0.55G / reserved 0.75G
+2026-12-12 22:01:53.839 | INFO     | federated_learning.fl_core:test:314 - 📊 YOLO原生mAP@0.5: 27.58%
+2026-12-12 22:01:53.840 | INFO     | federated_learning.fl_core:test:315 -    mAP@0.5:0.95: 16.42%
+2026-12-12 22:01:53.840 | INFO     | federated_learning.fl_core:test:316 -    Precision: 44.01%
+2026-12-12 22:01:53.840 | INFO     | federated_learning.fl_core:test:317 -    Recall: 32.28%
+2026-12-12 22:01:53.840 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda:0) 被调用
+2026-12-12 22:01:53.863 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda:0
+2026-12-12 22:01:53.864 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda:0
+2026-12-12 22:02:14.853 | INFO     | federated_learning.fl_core:run_experiment:965 - ✓ Round 48/50 - 📊 mAP@0.5: 27.58% | 损失: 200.4298
+2026-12-12 22:02:14.853 | INFO     | federated_learning.fl_core:run_experiment:1029 - Backdoor ASR 0.0
+2026-12-12 22:02:15.623 | INFO     | federated_learning.fl_core:run_experiment:1062 - ✓ checkpoint saved: checkpoints/label_flip_full_cycle_fedavg_r20x1.pt (round 48)
+2026-12-12 22:02:15.866 | DEBUG    | federated_learning.fl_core:test_label_predictions:563 - Skipping label predictions for detection task
+2026-12-12 22:02:16.022 | DEBUG    | federated_learning.fl_core:run_experiment:726 - | Global training round : 49/50 |
+2026-12-12 22:02:16.023 | INFO     | federated_learning.fl_core:run_experiment:728 - 选中 10 个客户端进行训练
+2026-12-12 22:02:16.023 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 1/10: Client 8 开始训练...
+2026-12-12 22:02:16.099 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 7: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:02:16.099 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 7 is not attacker, skipping label flip
+2026-12-12 22:02:16.138 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 7 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:02:18.222 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:02:18.469 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:02:18.469 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:02:18.469 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ff4f520>
+2026-12-12 22:02:18.470 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:02:35.305 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:02:35.452 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 7 - Epoch 1/1 完成 - 平均损失: 37.8592
+2026-12-12 22:02:35.452 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 7 训练完成！总损失: 37.8592
+2026-12-12 22:02:35.455 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:02:35.596 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 1/10: Client 8 训练完成 (损失: 37.8592)
+2026-12-12 22:02:35.597 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 2/10: Client 4 开始训练...
+2026-12-12 22:02:35.675 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 9: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:02:35.676 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 9 is not attacker, skipping label flip
+2026-12-12 22:02:35.714 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 9 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:02:37.937 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:02:38.144 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:02:38.144 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:02:38.145 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bbfab30>
+2026-12-12 22:02:38.145 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:03:07.533 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:03:07.734 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 9 - Epoch 1/1 完成 - 平均损失: 38.3877
+2026-12-12 22:03:07.734 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 9 训练完成！总损失: 38.3877
+2026-12-12 22:03:07.737 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:03:07.874 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 2/10: Client 4 训练完成 (损失: 38.3877)
+2026-12-12 22:03:07.875 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 3/10: Client 2 开始训练...
+2026-12-12 22:03:07.955 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 8: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:03:07.955 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 8 is attacker, checking malicious_behavior_rate...
+2026-12-12 22:03:07.955 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.6171, threshold: 1.0
+2026-12-12 22:03:07.955 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 22:03:08.221 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=565, class_hist={0: 565}
+2026-12-12 22:03:08.222 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 8 with mapping(size=10)
+2026-12-12 22:03:08.264 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 8 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:03:10.381 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:03:10.634 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:03:10.634 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:03:10.635 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f652c8d8c70>
+2026-12-12 22:03:10.635 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:03:27.544 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:03:27.754 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 8 - Epoch 1/1 完成 - 平均损失: 34.0360
+2026-12-12 22:03:27.754 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 8 训练完成！总损失: 34.0360
+2026-12-12 22:03:27.757 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:03:29.548 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 8 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 22:03:29.703 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 3/10: Client 2 训练完成 (损失: 34.0360)
+2026-12-12 22:03:29.704 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 4/10: Client 6 开始训练...
+2026-12-12 22:03:29.784 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 10: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:03:29.784 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 10 is not attacker, skipping label flip
+2026-12-12 22:03:29.830 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 10 开始训练: 40 batches, 1 epoch(s)
+2026-12-12 22:03:31.553 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 2% (1/40)
+2026-12-12 22:03:31.761 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:03:31.761 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:03:31.761 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bbfaad0>
+2026-12-12 22:03:31.761 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:03:47.927 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 100% (40/40)
+2026-12-12 22:03:48.310 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 10 - Epoch 1/1 完成 - 平均损失: 38.3924
+2026-12-12 22:03:48.311 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 10 训练完成！总损失: 38.3924
+2026-12-12 22:03:48.314 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 40 个总步数）
+2026-12-12 22:03:48.462 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 4/10: Client 6 训练完成 (损失: 38.3924)
+2026-12-12 22:03:48.463 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 5/10: Client 10 开始训练...
+2026-12-12 22:03:48.547 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 4: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:03:48.547 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 4 is not attacker, skipping label flip
+2026-12-12 22:03:48.837 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 4 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:03:50.914 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:03:51.148 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:03:51.148 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:03:51.149 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bcbc8e0>
+2026-12-12 22:03:51.149 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:04:07.577 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:04:07.711 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 4 - Epoch 1/1 完成 - 平均损失: 37.0888
+2026-12-12 22:04:07.711 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 4 训练完成！总损失: 37.0888
+2026-12-12 22:04:07.714 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:04:07.904 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 5/10: Client 10 训练完成 (损失: 37.0888)
+2026-12-12 22:04:07.905 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 6/10: Client 3 开始训练...
+2026-12-12 22:04:07.987 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 5: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:04:07.987 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 5 is attacker, checking malicious_behavior_rate...
+2026-12-12 22:04:07.987 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.4230, threshold: 1.0
+2026-12-12 22:04:07.987 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 22:04:08.295 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=197, class_hist={0: 197}
+2026-12-12 22:04:08.295 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 5 with mapping(size=10)
+2026-12-12 22:04:08.337 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 5 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:04:10.971 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:04:11.165 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:04:11.166 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:04:11.166 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd4e350>
+2026-12-12 22:04:11.166 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:04:28.687 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:04:28.880 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 5 - Epoch 1/1 完成 - 平均损失: 34.5007
+2026-12-12 22:04:28.880 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 5 训练完成！总损失: 34.5007
+2026-12-12 22:04:28.883 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:04:30.726 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 5 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 22:04:30.871 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 6/10: Client 3 训练完成 (损失: 34.5007)
+2026-12-12 22:04:30.872 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 7/10: Client 9 开始训练...
+2026-12-12 22:04:30.952 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 6: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:04:30.952 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 6 is not attacker, skipping label flip
+2026-12-12 22:04:30.993 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 6 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:04:32.960 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:04:33.129 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:04:33.129 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:04:33.130 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd4e0e0>
+2026-12-12 22:04:33.130 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:04:50.220 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:04:50.391 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 6 - Epoch 1/1 完成 - 平均损失: 37.3101
+2026-12-12 22:04:50.392 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 6 训练完成！总损失: 37.3101
+2026-12-12 22:04:50.395 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:04:50.596 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 7/10: Client 9 训练完成 (损失: 37.3101)
+2026-12-12 22:04:50.597 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 8/10: Client 1 开始训练...
+2026-12-12 22:04:50.678 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 3: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:04:50.678 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 3 is attacker, checking malicious_behavior_rate...
+2026-12-12 22:04:50.678 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.6325, threshold: 1.0
+2026-12-12 22:04:50.678 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 22:04:50.924 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=311, class_hist={0: 311}
+2026-12-12 22:04:50.924 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 3 with mapping(size=10)
+2026-12-12 22:04:50.967 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 3 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:04:53.611 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:04:53.792 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:04:53.792 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:04:53.792 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bbf8070>
+2026-12-12 22:04:53.792 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:05:10.707 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:05:10.872 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 3 - Epoch 1/1 完成 - 平均损失: 34.6306
+2026-12-12 22:05:10.872 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 3 训练完成！总损失: 34.6306
+2026-12-12 22:05:10.875 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:05:12.704 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 3 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 22:05:12.835 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 8/10: Client 1 训练完成 (损失: 34.6306)
+2026-12-12 22:05:12.836 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 9/10: Client 5 开始训练...
+2026-12-12 22:05:13.209 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 1: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:05:13.209 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 1 is not attacker, skipping label flip
+2026-12-12 22:05:13.260 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 1 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:05:15.119 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:05:15.391 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:05:15.391 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:05:15.391 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ffb5360>
+2026-12-12 22:05:15.391 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:05:32.195 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:05:32.385 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 1 - Epoch 1/1 完成 - 平均损失: 37.5903
+2026-12-12 22:05:32.385 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 1 训练完成！总损失: 37.5903
+2026-12-12 22:05:32.388 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:05:32.569 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 9/10: Client 5 训练完成 (损失: 37.5903)
+2026-12-12 22:05:32.570 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 10/10: Client 7 开始训练...
+2026-12-12 22:05:32.657 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 2: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:05:32.657 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 2 is not attacker, skipping label flip
+2026-12-12 22:05:32.697 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 2 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:05:34.707 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:05:34.940 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:05:34.940 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:05:34.941 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f652c7248b0>
+2026-12-12 22:05:34.941 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:05:51.760 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:05:51.989 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 2 - Epoch 1/1 完成 - 平均损失: 37.6597
+2026-12-12 22:05:51.989 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 2 训练完成！总损失: 37.6597
+2026-12-12 22:05:51.992 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:05:52.154 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 10/10: Client 7 训练完成 (损失: 37.6597)
+2026-12-12 22:05:52.155 | INFO     | federated_learning.fl_core:run_experiment:760 - ✓ 所有客户端训练完成！平均损失: 36.7456
+2026-12-12 22:05:52.156 | INFO     | federated_learning.fl_core:run_experiment:761 - 开始聚合参数...
+2026-12-12 22:05:52.156 | INFO     | federated_learning.fl_core:run_experiment:850 - 开始聚合 10 个客户端权重...
+2026-12-12 22:05:52.268 | INFO     | federated_learning.fl_core:run_experiment:861 - 聚合完成（纯 FedAvg，FedAvgM 未启用）
+2026-12-12 22:05:52.331 | INFO     | federated_learning.fl_core:run_experiment:961 - 开始测试全局模型（Round 49/50）...
+2026-12-12 22:05:52.897 | INFO     | federated_learning.fl_core:test:182 - → 使用YOLO原生评估方法（子进程 yolo val，隔离inference_mode）
+2026-12-12 22:05:52.898 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-12 22:05:52.923 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-12 22:05:52.924 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+2026-12-12 22:05:53.185 | INFO     | federated_learning.fl_core:test:202 - 评估前释放显存：allocated 0.55G / reserved 0.81G → 释放后 allocated 0.55G / reserved 0.81G
+2026-12-12 22:06:00.907 | INFO     | federated_learning.fl_core:test:314 - 📊 YOLO原生mAP@0.5: 31.89%
+2026-12-12 22:06:00.907 | INFO     | federated_learning.fl_core:test:315 -    mAP@0.5:0.95: 19.40%
+2026-12-12 22:06:00.907 | INFO     | federated_learning.fl_core:test:316 -    Precision: 45.43%
+2026-12-12 22:06:00.907 | INFO     | federated_learning.fl_core:test:317 -    Recall: 36.30%
+2026-12-12 22:06:00.907 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda:0) 被调用
+2026-12-12 22:06:00.928 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda:0
+2026-12-12 22:06:00.928 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda:0
+2026-12-12 22:06:22.011 | INFO     | federated_learning.fl_core:run_experiment:965 - ✓ Round 49/50 - 📊 mAP@0.5: 31.89% | 损失: 168.9642
+2026-12-12 22:06:22.012 | INFO     | federated_learning.fl_core:run_experiment:1029 - Backdoor ASR 0.0
+2026-12-12 22:06:22.898 | INFO     | federated_learning.fl_core:run_experiment:1062 - ✓ checkpoint saved: checkpoints/label_flip_full_cycle_fedavg_r20x1.pt (round 49)
+2026-12-12 22:06:23.171 | DEBUG    | federated_learning.fl_core:test_label_predictions:563 - Skipping label predictions for detection task
+2026-12-12 22:06:23.348 | DEBUG    | federated_learning.fl_core:run_experiment:726 - | Global training round : 50/50 |
+2026-12-12 22:06:23.348 | INFO     | federated_learning.fl_core:run_experiment:728 - 选中 10 个客户端进行训练
+2026-12-12 22:06:23.349 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 1/10: Client 9 开始训练...
+2026-12-12 22:06:23.425 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 6: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:06:23.425 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 6 is not attacker, skipping label flip
+2026-12-12 22:06:23.464 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 6 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:06:25.501 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:06:25.746 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:06:25.747 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:06:25.747 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ffb48e0>
+2026-12-12 22:06:25.747 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:06:42.686 | INFO     | federated_learning.client:participant_update:443 -    Client 6 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:06:42.849 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 6 - Epoch 1/1 完成 - 平均损失: 35.9158
+2026-12-12 22:06:42.850 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 6 训练完成！总损失: 35.9158
+2026-12-12 22:06:42.852 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:06:43.000 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 1/10: Client 9 训练完成 (损失: 35.9158)
+2026-12-12 22:06:43.001 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 2/10: Client 1 开始训练...
+2026-12-12 22:06:43.087 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 3: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:06:43.087 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 3 is attacker, checking malicious_behavior_rate...
+2026-12-12 22:06:43.087 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.1349, threshold: 1.0
+2026-12-12 22:06:43.087 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 22:06:43.322 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=311, class_hist={0: 311}
+2026-12-12 22:06:43.322 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 3 with mapping(size=10)
+2026-12-12 22:06:43.364 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 3 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:06:45.857 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:06:46.117 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:06:46.118 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:06:46.118 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f652c5bae60>
+2026-12-12 22:06:46.118 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:07:02.943 | INFO     | federated_learning.client:participant_update:443 -    Client 3 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:07:03.107 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 3 - Epoch 1/1 完成 - 平均损失: 37.7072
+2026-12-12 22:07:03.107 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 3 训练完成！总损失: 37.7072
+2026-12-12 22:07:03.110 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:07:04.919 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 3 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 22:07:05.079 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 2/10: Client 1 训练完成 (损失: 37.7072)
+2026-12-12 22:07:05.080 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 3/10: Client 7 开始训练...
+2026-12-12 22:07:05.161 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 2: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:07:05.161 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 2 is not attacker, skipping label flip
+2026-12-12 22:07:05.201 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 2 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:07:07.506 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:07:07.727 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:07:07.727 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:07:07.727 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643bbf8d00>
+2026-12-12 22:07:07.727 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:07:24.529 | INFO     | federated_learning.client:participant_update:443 -    Client 2 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:07:24.731 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 2 - Epoch 1/1 完成 - 平均损失: 35.7738
+2026-12-12 22:07:24.731 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 2 训练完成！总损失: 35.7738
+2026-12-12 22:07:24.734 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:07:24.889 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 3/10: Client 7 训练完成 (损失: 35.7738)
+2026-12-12 22:07:24.890 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 4/10: Client 8 开始训练...
+2026-12-12 22:07:24.972 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 7: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:07:24.972 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 7 is not attacker, skipping label flip
+2026-12-12 22:07:25.012 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 7 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:07:26.864 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:07:27.049 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:07:27.049 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:07:27.049 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd84040>
+2026-12-12 22:07:27.049 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:07:43.842 | INFO     | federated_learning.client:participant_update:443 -    Client 7 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:07:43.993 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 7 - Epoch 1/1 完成 - 平均损失: 34.9674
+2026-12-12 22:07:43.994 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 7 训练完成！总损失: 34.9674
+2026-12-12 22:07:43.996 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:07:44.145 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 4/10: Client 8 训练完成 (损失: 34.9674)
+2026-12-12 22:07:44.146 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 5/10: Client 2 开始训练...
+2026-12-12 22:07:44.228 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 8: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:07:44.228 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 8 is attacker, checking malicious_behavior_rate...
+2026-12-12 22:07:44.228 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.9614, threshold: 1.0
+2026-12-12 22:07:44.228 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 22:07:44.496 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=565, class_hist={0: 565}
+2026-12-12 22:07:44.496 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 8 with mapping(size=10)
+2026-12-12 22:07:44.770 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 8 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:07:47.165 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:07:47.391 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:07:47.391 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:07:47.391 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f652c5bad40>
+2026-12-12 22:07:47.391 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:08:04.404 | INFO     | federated_learning.client:participant_update:443 -    Client 8 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:08:04.615 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 8 - Epoch 1/1 完成 - 平均损失: 37.1699
+2026-12-12 22:08:04.615 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 8 训练完成！总损失: 37.1699
+2026-12-12 22:08:04.618 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:08:06.426 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 8 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 22:08:06.575 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 5/10: Client 2 训练完成 (损失: 37.1699)
+2026-12-12 22:08:06.576 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 6/10: Client 6 开始训练...
+2026-12-12 22:08:06.658 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 10: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:08:06.658 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 10 is not attacker, skipping label flip
+2026-12-12 22:08:06.698 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 10 开始训练: 40 batches, 1 epoch(s)
+2026-12-12 22:08:08.677 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 2% (1/40)
+2026-12-12 22:08:08.932 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:08:08.933 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:08:08.933 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fd86410>
+2026-12-12 22:08:08.933 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:08:25.112 | INFO     | federated_learning.client:participant_update:443 -    Client 10 - Epoch 1/1 - 100% (40/40)
+2026-12-12 22:08:25.482 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 10 - Epoch 1/1 完成 - 平均损失: 36.0225
+2026-12-12 22:08:25.482 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 10 训练完成！总损失: 36.0225
+2026-12-12 22:08:25.485 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 40 个总步数）
+2026-12-12 22:08:25.624 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 6/10: Client 6 训练完成 (损失: 36.0225)
+2026-12-12 22:08:25.625 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 7/10: Client 10 开始训练...
+2026-12-12 22:08:25.706 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 4: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:08:25.707 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 4 is not attacker, skipping label flip
+2026-12-12 22:08:25.752 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 4 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:08:28.010 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:08:28.227 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:08:28.227 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:08:28.227 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ff3dea0>
+2026-12-12 22:08:28.227 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:08:44.728 | INFO     | federated_learning.client:participant_update:443 -    Client 4 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:08:44.854 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 4 - Epoch 1/1 完成 - 平均损失: 35.0847
+2026-12-12 22:08:44.855 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 4 训练完成！总损失: 35.0847
+2026-12-12 22:08:44.858 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:08:44.995 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 7/10: Client 10 训练完成 (损失: 35.0847)
+2026-12-12 22:08:44.996 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 8/10: Client 3 开始训练...
+2026-12-12 22:08:45.077 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 5: type=attacker, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:08:45.078 | INFO     | federated_learning.client:participant_update:288 -   → Client Client 5 is attacker, checking malicious_behavior_rate...
+2026-12-12 22:08:45.078 | INFO     | federated_learning.client:participant_update:290 -   → Random value: 0.5302, threshold: 1.0
+2026-12-12 22:08:45.078 | INFO     | federated_learning.client:participant_update:309 -   → Applying label flipping mapping (size=10, flip_ratio=1.0): {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7, 7: 8, 8: 9, 9: 0}
+2026-12-12 22:08:45.370 | INFO     | federated_learning.client:participant_update:328 -   → Verify label flip summary (first 5 samples): boxes=197, class_hist={0: 197}
+2026-12-12 22:08:45.371 | INFO     | federated_learning.client:participant_update:366 - ✅ Label flipping attack launched by Client 5 with mapping(size=10)
+2026-12-12 22:08:45.416 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 5 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:08:48.060 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:08:48.280 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:08:48.280 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:08:48.280 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f643be9bbb0>
+2026-12-12 22:08:48.280 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:09:05.737 | INFO     | federated_learning.client:participant_update:443 -    Client 5 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:09:05.920 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 5 - Epoch 1/1 完成 - 平均损失: 37.7331
+2026-12-12 22:09:05.920 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 5 训练完成！总损失: 37.7331
+2026-12-12 22:09:05.923 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:09:07.708 | WARNING  | federated_learning.client:participant_update:560 - ⚠️  Client 5 强化攻击：梯度放大 ×1.0 已执行
+2026-12-12 22:09:07.852 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 8/10: Client 3 训练完成 (损失: 37.7331)
+2026-12-12 22:09:07.853 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 9/10: Client 4 开始训练...
+2026-12-12 22:09:08.193 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 9: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:09:08.194 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 9 is not attacker, skipping label flip
+2026-12-12 22:09:08.234 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 9 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:09:10.158 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:09:10.400 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:09:10.400 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:09:10.400 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642fe78280>
+2026-12-12 22:09:10.400 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:09:40.147 | INFO     | federated_learning.client:participant_update:443 -    Client 9 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:09:40.350 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 9 - Epoch 1/1 完成 - 平均损失: 35.9105
+2026-12-12 22:09:40.351 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 9 训练完成！总损失: 35.9105
+2026-12-12 22:09:40.353 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:09:40.480 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 9/10: Client 4 训练完成 (损失: 35.9105)
+2026-12-12 22:09:40.481 | INFO     | federated_learning.fl_core:run_experiment:738 - >>> 客户端 10/10: Client 5 开始训练...
+2026-12-12 22:09:40.562 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 1: type=honest, attack_type=label_flipping, malicious_behavior_rate=1.0
+2026-12-12 22:09:40.563 | DEBUG    | federated_learning.client:participant_update:372 -   → Client Client 1 is not attacker, skipping label flip
+2026-12-12 22:09:40.602 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 1 开始训练: 41 batches, 1 epoch(s)
+2026-12-12 22:09:42.586 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 2% (1/41)
+2026-12-12 22:09:42.788 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-12 22:09:42.789 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-12 22:09:42.789 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7f642ffcba30>
+2026-12-12 22:09:42.789 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-12 22:09:59.530 | INFO     | federated_learning.client:participant_update:443 -    Client 1 - Epoch 1/1 - 100% (41/41)
+2026-12-12 22:09:59.718 | INFO     | federated_learning.client:participant_update:529 -    ✓ Client 1 - Epoch 1/1 完成 - 平均损失: 35.2825
+2026-12-12 22:09:59.719 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 1 训练完成！总损失: 35.2825
+2026-12-12 22:09:59.721 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 41 个总步数）
+2026-12-12 22:09:59.859 | INFO     | federated_learning.fl_core:run_experiment:749 - <<< 客户端 10/10: Client 5 训练完成 (损失: 35.2825)
+2026-12-12 22:09:59.860 | INFO     | federated_learning.fl_core:run_experiment:760 - ✓ 所有客户端训练完成！平均损失: 36.1567
+2026-12-12 22:09:59.860 | INFO     | federated_learning.fl_core:run_experiment:761 - 开始聚合参数...
+2026-12-12 22:09:59.860 | INFO     | federated_learning.fl_core:run_experiment:850 - 开始聚合 10 个客户端权重...
+2026-12-12 22:09:59.942 | INFO     | federated_learning.fl_core:run_experiment:861 - 聚合完成（纯 FedAvg，FedAvgM 未启用）
+2026-12-12 22:10:00.005 | INFO     | federated_learning.fl_core:run_experiment:961 - 开始测试全局模型（Round 50/50）...
+2026-12-12 22:10:00.671 | INFO     | federated_learning.fl_core:test:182 - → 使用YOLO原生评估方法（子进程 yolo val，隔离inference_mode）
+2026-12-12 22:10:00.673 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-12 22:10:00.695 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-12 22:10:00.696 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+2026-12-12 22:10:00.951 | INFO     | federated_learning.fl_core:test:202 - 评估前释放显存：allocated 0.55G / reserved 0.79G → 释放后 allocated 0.55G / reserved 0.79G
+2026-12-12 22:10:08.547 | INFO     | federated_learning.fl_core:test:314 - 📊 YOLO原生mAP@0.5: 28.12%
+2026-12-12 22:10:08.547 | INFO     | federated_learning.fl_core:test:315 -    mAP@0.5:0.95: 16.53%
+2026-12-12 22:10:08.547 | INFO     | federated_learning.fl_core:test:316 -    Precision: 45.15%
+2026-12-12 22:10:08.547 | INFO     | federated_learning.fl_core:test:317 -    Recall: 32.20%
+2026-12-12 22:10:08.547 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda:0) 被调用
+2026-12-12 22:10:08.569 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda:0
+2026-12-12 22:10:08.570 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda:0
+2026-12-12 22:10:29.805 | INFO     | federated_learning.fl_core:run_experiment:965 - ✓ Round 50/50 - 📊 mAP@0.5: 28.12% | 损失: 204.8219
+2026-12-12 22:10:29.806 | INFO     | federated_learning.fl_core:run_experiment:1029 - Backdoor ASR 0.0
+2026-12-12 22:10:30.777 | INFO     | federated_learning.fl_core:run_experiment:1062 - ✓ checkpoint saved: checkpoints/label_flip_full_cycle_fedavg_r20x1.pt (round 50)
+2026-12-12 22:10:31.029 | DEBUG    | federated_learning.fl_core:test_label_predictions:563 - Skipping label predictions for detection task
+2026-12-12 22:10:31.029 | INFO     | federated_learning.fl_core:run_experiment:1099 - Last 10 updates results
+2026-12-12 22:10:31.151 | INFO     | federated_learning.fl_core:test:182 - → 使用YOLO原生评估方法（子进程 yolo val，隔离inference_mode）
+2026-12-12 22:10:31.152 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-12 22:10:31.170 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-12 22:10:31.170 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+2026-12-12 22:10:31.368 | INFO     | federated_learning.fl_core:test:202 - 评估前释放显存：allocated 0.21G / reserved 0.72G → 释放后 allocated 0.21G / reserved 0.72G
+2026-12-12 22:10:38.977 | INFO     | federated_learning.fl_core:test:314 - 📊 YOLO原生mAP@0.5: 30.55%
+2026-12-12 22:10:38.977 | INFO     | federated_learning.fl_core:test:315 -    mAP@0.5:0.95: 18.54%
+2026-12-12 22:10:38.977 | INFO     | federated_learning.fl_core:test:316 -    Precision: 45.78%
+2026-12-12 22:10:38.978 | INFO     | federated_learning.fl_core:test:317 -    Recall: 34.75%
+2026-12-12 22:10:38.978 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda:0) 被调用
+2026-12-12 22:10:38.999 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda:0
+2026-12-12 22:10:39.000 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda:0
+2026-12-12 22:11:00.683 | INFO     | federated_learning.fl_core:run_experiment:1108 - ***********************************************************************************
+2026-12-12 22:11:00.686 | DEBUG    | federated_learning.fl_core:test_label_predictions:563 - Skipping label predictions for detection task
+2026-12-12 22:11:00.697 | DEBUG    | federated_learning.fl_core:run_experiment:1165 - Global accuracies: [np.float64(3.0), np.float64(8.1), np.float64(11.32), np.float64(12.3), np.float64(14.22), np.float64(15.94), np.float64(17.51), np.float64(17.95), np.float64(19.15), np.float64(20.62), np.float64(21.25), np.float64(21.49), np.float64(21.65), np.float64(23.08), np.float64(23.6), np.float64(23.34), np.float64(24.71), np.float64(24.5), np.float64(25.59), np.float64(25.16), np.float64(26.52), np.float64(25.41), np.float64(26.96), np.float64(26.49), np.float64(27.6), np.float64(26.45), np.float64(28.05), np.float64(25.99), np.float64(29.24), np.float64(26.46), np.float64(29.82), np.float64(27.01), np.float64(30.08), np.float64(27.83), np.float64(30.19), np.float64(28.16), np.float64(30.2), np.float64(27.82), np.float64(30.78), np.float64(27.77), np.float64(30.36), np.float64(28.33), np.float64(30.44), np.float64(27.5), np.float64(31.33), np.float64(28.43), np.float64(31.77), np.float64(27.58), np.float64(31.89), np.float64(28.12), np.float64(30.55)]
+2026-12-12 22:11:00.697 | DEBUG    | federated_learning.fl_core:run_experiment:1166 - Class 0 accuracies: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+2026-12-12 22:11:00.697 | DEBUG    | federated_learning.fl_core:run_experiment:1167 - Test loss: [np.float64(310.6471), np.float64(259.3345), np.float64(241.8721), np.float64(241.1342), np.float64(229.1749), np.float64(233.8773), np.float64(217.1109), np.float64(222.4811), np.float64(212.292), np.float64(215.8256), np.float64(209.0626), np.float64(212.9458), np.float64(204.8545), np.float64(214.5849), np.float64(196.8537), np.float64(209.9427), np.float64(195.651), np.float64(209.1647), np.float64(192.6236), np.float64(204.5016), np.float64(188.4082), np.float64(206.4141), np.float64(188.0713), np.float64(202.2799), np.float64(185.1923), np.float64(201.527), np.float64(181.9315), np.float64(202.8245), np.float64(179.0242), np.float64(203.2043), np.float64(177.8216), np.float64(202.0785), np.float64(175.9206), np.float64(202.1572), np.float64(176.8845), np.float64(199.1519), np.float64(174.891), np.float64(201.0133), np.float64(171.826), np.float64(200.1141), np.float64(174.2998), np.float64(199.2332), np.float64(171.9519), np.float64(202.5692), np.float64(171.3738), np.float64(199.022), np.float64(170.99), np.float64(200.4298), np.float64(168.9642), np.float64(204.8219), np.float64(180.2968)]
+2026-12-12 22:11:00.698 | DEBUG    | federated_learning.fl_core:run_experiment:1168 - Label-flipping Attack success rate: 0.0
+2026-12-12 22:11:00.698 | DEBUG    | federated_learning.fl_core:run_experiment:1169 - Backdoor attack succes rate: 0.0
+2026-12-12 22:11:00.698 | DEBUG    | federated_learning.fl_core:run_experiment:1170 - Average CPU aggregation runtime: 0.08932940165201823

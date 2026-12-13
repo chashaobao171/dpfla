@@ -1,8 +1,31 @@
 # 03_History.md — 时间线（改动与回退）
 
-<!-- 最后更新：2026-12-02（日志命名加模型标识） -->
+<!-- 最后更新：2026-12-13（26s 九条矩阵完成 + 日志/TB 归档） -->
 <!-- 追加式：新事件加在最上方。回退/证伪的事件保留，不删除。 -->
 <!-- 结论性判断请以 01_Facts.md 为准；本文件只记"做了什么、结果如何"。 -->
+
+## 2026-12-13
+
+- **06 标签翻转 FedAvg 完成（12-12 22:11）**：50 轮 peak **31.89**、末5 29.56、R50 28.12。
+- **08 标签翻转 MKrum 完成（12-13 01:40）**：50 轮 peak **34.09**、末5 33.59、R50 34.09；DPFLA 35.30 → 领先 **+1.21 peak / +1.55 末5**（≥1，矩阵最紧）。
+- **分布式 26s 完成（01:40–11:29）**：50/50 轮、每轮 10 client、无 Traceback → 可用性 PASS；peak **13.72%**、末5 13.60%。沿用旧 v8m 12 step/轮，26s 欠拟合，**mAP 不作结论**。
+- **队列 8/8 完成、无失败**：CIFAR NormClip 2 + VisDrone 5 + 分布式 1；state `logs_screen/matrix_fill_state.json` 为 `done`。
+- **日志归档**：`log/visdrone` 补入 01/02/04/06/08 的 26s 日志（06 由 18:38+21:45 两段拼接），旧 v8m 01/02/04 移至 `/root/dpfla_archive_20261213/log_visdrone_v8m/`；CIFAR 05/09 由 TMean 换为 NormClip 日志，旧 TMean 两条移至 `log_cifar10_tmean/`。
+- **TB 归档**：`tb/` 与 `/root/tf-logs/` 各保留 29 个正式 run（VisDrone 26s 9 + 分布式 11 + CIFAR 9）；06 两段 event 合并为 1–50 单文件；旧 v8m/FoolsGold/TMean/探针 64 个目录移至 `/root/dpfla_archive_20261213/tf_logs_old_20261213/`，06 旧 event 移至 `tb_06_segments/`。
+- **文档**：`log/README.md`、`01_Facts.md` §12.7、`00_Current_State.md` 已同步；CIFAR 05 NormClip 按用户决定暂按收录通过。
+
+## 2026-12-12
+
+- **log 矩阵逐行核对**：CIFAR 9 条缺 2（05/09 的 TMean→NormClip），VisDrone 9 条缺 5（01/02/04 仍 v8m，06/08 为空），合计 **7 条**待跑；03/05/07/09 与 CIFAR 其余 7 条均已有结果。
+- **自动队列 `scripts/matrix_fill_supervisor.py`**：7 条串行（CIFAR 2 → VisDrone 5），每条独立 checkpoint + `FL_RESUME=1`，支持崩溃/重启后续跑；`--dry-run` 可查看计划与断点状态。静态预估总时长 ≈21.4h。
+- **分布式 50 轮暂缓**：模型已换 26s，旧 v8m 42/50 作废，后续按 26s 口径从头复跑，不进入本轮队列。
+- **checkpoints LFS 规则补齐**：fedavg / mkrum / baseline / cifar10_r50 新产物纳入 LFS。
+- **CIFAR 05 NormClip 结果（12:00 前后完成）**：50 轮 peak **69.48**、末5 68.68；DPFLA 曲线 peak 70.49（R45）/ 末5 70.30 → 峰值领先 **+1.01**、末5 +1.62、末10 **+2.04**。未达 +2（峰值口径）。
+- **NormClip κ 探针（结论：无中间档）**：κ=1.0 每轮 clipped=5/10（69.48）；κ=1.05/1.2/1.4 **clipped=0/10**（退化为 FedAvg）；κ=0.8 clipped=10/10、R1=10.00%（学不动）。范数聚集很紧，κ 是悬崖不是旋钮，无法“只弱化一点”。
+- **DPFLA backbone-only 增强（CIFAR-only）已证伪**：恶意端保留 backbone、分类头换全局、权重 0.3；R12–R20 持续落后归档 DPFLA（R20 66.10 vs 67.90，−1.80），已停止并回滚代码。
+- **CIFAR 暂缓（用户 12:47 决定）**：先跑完与 NormClip 无关的 VisDrone 02/04/06/08；CIFAR 05 的判定口径/防御替换以后再定。
+- **NormClip 决定（用户 21:40）**：**先不动，暂时按“收录通过”处理**；CIFAR 05 的 +2 门槛问题挂起，不再调 κ/改 DPFLA。
+- **队列追加分布式 26s（21:44）**：`matrix_fill_supervisor.py` 新增第 8 条 `dist_visdrone_26s`，入口 `bash scripts/run_distributed_full.sh full visdrone`；配置与旧分布式对应（10 客户端 / MinMax+DPFLA / 50 轮 / 12 step/轮 / family26 size s / 18h 超时）。重启队列以加载新任务，06 从 R45 续跑；分布式无断点。
 
 ## 2026-12-02
 
