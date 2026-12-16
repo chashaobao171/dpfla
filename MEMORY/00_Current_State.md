@@ -1,9 +1,17 @@
 # 00_Current_State.md — 当前状态
 
-<!-- 最后更新：2026-12-16（项目完工；仓库清理完成；保存 cleaned 快照） -->
+<!-- 最后更新：2026-12-16（新任务：Shakespeare + LSTM 的 DPFLA 适配，正式队列运行中） -->
 <!-- ⚠️ 本文件会过期。与 01_Facts.md 冲突时，以 01_Facts.md 的实测数据为准 -->
 
-## 一句话
+## 当前任务（2026-12-16 起）：Shakespeare + LSTM
+
+- 分支 `feat/shakespeare-lstm-dpfla`；数据集 Shakespeare20（20 客户端，seed=0 抽样）；模型 `LSTMNet(80→512, 2 层)`；50 轮。
+- 矩阵：**S1 干净 → FedAvgClean（普通 LSTM，无防御，上限参考）**；**S2 标签翻转 30% → DPFLA**（恶意 ID `[1,8,10,17,18,19]`，shift=40）。不加无防御对照。
+- 实测单轮 ≈133s（客户端训练 125s + DPFLA 打分 1.9s + 全局评估 6.3s），50 轮 ≈1.9h/条，两条 ≈3.8h。
+- 数据全部在 `/root/autodl-tmp/data/{shakespeare,shakespeare20}`；仓库内只放符号链接。
+- 计划与口径见 `09_Shakespeare_LSTM_Plan.md`。
+
+## 前序项目（已完工）：VisDrone + YOLO 的 DPFLA
 
 **DPFLA**：联邦学习投毒防御项目，落地场景 **VisDrone + YOLO26s** 目标检测（历史阶段为 YOLOv8m/v8s）。
 

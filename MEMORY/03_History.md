@@ -1,8 +1,22 @@
 # 03_History.md — 时间线（改动与回退）
 
-<!-- 最后更新：2026-12-16（项目完工；仓库清理完成） -->
+<!-- 最后更新：2026-12-16（新任务：Shakespeare + LSTM 的 DPFLA 适配，正式队列启动） -->
 <!-- 追加式：新事件加在最上方。回退/证伪的事件保留，不删除。 -->
 <!-- 结论性判断请以 01_Facts.md 为准；本文件只记"做了什么、结果如何"。 -->
+
+## 2026-12-16（下午）— 新任务：Shakespeare + LSTM
+
+- **TB 处理（晚）**：两条跑完后从 h5/scores 回填 TB；网页 `/root/tf-logs` 原 29 条整体移到 `/root/tf-logs_archive_20261216/`，网页只留 2 条 Shakespeare；仓库 `tb/` 新增 `tb/shakespeare20/` 两条。为后续运行新增 `flcore/servers/tbwriter.py`（纯标准库 TFRecord Event 写入，不 import tensorboard，避免 2GB 内存上限下 OOM），`serverdpfla` 每轮写 `test_acc`/`train_loss`，DPFLA 另写恶意/诚实端平均权重；入口参数 `--tb_logdir`、`--run_tag`。
+
+- **分支**：`feat/shakespeare-lstm-dpfla`，从 `main` 738eb08 起，只取 `origin/PFLlib` 的 `PFLlib/` 目录。
+- **数据落盘**：LEAF Shakespeare 原始 JSON → `/root/autodl-tmp/data/shakespeare/raw`；`generate_Shakespeare.py` 生成 118×2 个 `.npz`（78M）；`prepare_shakespeare20.py` 按 seed=0 抽 20 客户端（ID `[108,49,97,113,53,5,33,65,62,51,117,100,106,38,61,45,74,114,116,27]`）→ `/root/autodl-tmp/data/shakespeare20/`（2.7M）；仓库内仅符号链接 `PFLlib/dataset/Shakespeare{,20}`。
+- **兼容补丁**：`language_utils.py` 的 `torchtext` 顶层 import 改 lazy（环境无 torchtext）；`main.py` 只 import FedAvg / DPFLA / FedAvgClean，删除 `MemReporter`（依赖 `calmsize`）。
+- **移植 DPFLA**：`dpfla_core.py`（复制 `federated_learning/fl_algorithm/DPFLA.py`，`orthogonal_matrices` 走符号链接）；`clientdpfla.py`（恶意标记 + `y=(y+shift)%num_classes`）；`serverdpfla.py`（SVD+KMeans 打分 → 加权聚合）。
+- **新增干净基线**：`serverclean.py` 的 `FedAvgClean(DPFLA)`，只把聚合换成样本数加权，数据/客户端/评估管线与 DPFLA 完全一致。
+- **决策（用户）**：S1 干净场景用普通 LSTM + FedAvg（实测 clean 下 DPFLA 会把诚实客户端 10/18 权重压到 0.006，属实误杀，印证"干净不需要 DPFLA"）；S2 标签翻转 30% 只跑 DPFLA，**不加无防御对照**。
+- **评估提速**：`serverdpfla.evaluate` 改为测试集缓存 + batch 256；单轮评估 53s → 6.3s（仅评测，不动训练协议）。
+- **实测单轮**：客户端训练 125–131s + DPFLA 打分 1.9s + 评估 6.3s ≈ **133s**；50 轮 ≈ 1.9h/条，两条 ≈ 3.8h。
+- **正式队列启动（09:46）**：S2（DPFLA，恶意 ID `[1,8,10,17,18,19]`，flip_shift=40）→ S1（FedAvgClean）；日志写入 `log/shakespeare/`。
 
 ## 2026-12-16
 

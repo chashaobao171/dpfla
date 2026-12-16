@@ -60,3 +60,21 @@
 - 2026-12-16 清理：旧 v8m/FoolsGold/TMean/碎片/探针 TB 与外部归档已删除；仓库 `tb/` 与网站 `/root/tf-logs/` 仅保留 29 个正式 run。分布式原始日志保留在 `logs_dist_full/`（已纳入 git）。
 - 分布式 mAP 仅记录可用性（50/50 轮、每轮 10 client、无报错）；本次沿用旧 12 step/轮，26s 欠拟合，峰值 13.72%，**不作为指标结论**。
 - 历史快照：`archive/2026-11-14-pre-26s-log-refresh`。
+
+## Shakespeare + LSTM（2026-12-16 起，新任务）
+
+> 口径：PFLlib / Shakespeare20（20 客户端，seed=0 抽样）/ `LSTMNet` 512×2 层 / BS10 / 1 local epoch / lr 0.005 / 50 轮。
+
+| 攻击 | 方法 | R50 | 末5 | 峰值 | 收录文件 |
+|---|---|---:|---:|---:|---|
+| 无攻击 | FedAvg（干净上限） | 48.06 | 47.77 | 48.06（R50） | `shakespeare/01_baseline_fedavg_lstm__shakespeare20_fedavgclean_20261216_1139.log` |
+| 标签翻转 30% | DPFLA | 37.66 | 37.18 | 37.66（R50） | `shakespeare/02_attack_label_flip_dpfla_lstm__shakespeare20_dpfla_label_20261216_0946.log` |
+
+- 恶意客户端 6 个（ID `[1,8,10,17,18,19]`，seed=0 固定），标签映射 `y'=(y+40)%80`。
+- DPFLA 权重：R10 起恶意端稳定在 0.0015、诚实端 0.0708，攻击端被完全排除；每轮权重见 `PFLlib/results/Shakespeare20_DPFLA_test_0_scores.json`。
+- 两条到 R50 仍在上涨（末10 涨幅 +1.57 / +2.23），尚未饱和。
+- **TB（2026-12-16 补）**：原 PFLlib 无 writer，两条在跑完后由 `PFLlib/results/*.h5` + `scores.json` 回填为正式 TB：
+  - `Shakespeare20_LSTM_fedavg_clean_20261216_1139`（test_acc / train_loss）
+  - `Shakespeare20_LSTM_DPFLA_label_flip_mr-0.3_20261216_0946`（再加 `dpfla/honest_weight_mean`、`dpfla/malicious_weight_mean`）
+  - 网页 `/root/tf-logs` **只保留这两条**；原 29 条历史已整体备份到 `/root/tf-logs_archive_20261216/`（不在网页显示）。仓库 `tb/` 仍保留 29 条并新增 `tb/shakespeare20/` 两条。
+  - 后续运行自动写 TB：`--tb_logdir`（默认 `/root/tf-logs`，空串关闭），使用 `flcore/servers/tbwriter.py` 轻量写入，避免在 2GB 内存无卡模式下 import tensorboard 包。

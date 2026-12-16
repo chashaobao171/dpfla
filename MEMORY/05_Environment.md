@@ -55,10 +55,12 @@ nvidia-smi
 | DPFLA r20x1 断点 | **`checkpoints/label_flip_one_class_DPFLA_r20x1.pt`**（R42=35.03，116MB）/ **`label_flip_two_class_DPFLA_r20x1.pt`**（R41=35.04，77MB）；2026-11-25 由 Git LFS（提交 `f47dd3f`）拉取，含 `dpfla_state`，可 `FL_RESUME=1` 续跑 |
 | MNIST | `/root/autodl-tmp/data/MNIST` |
 | CIFAR10 | `/root/autodl-tmp/data/cifar-10-batches-py` |
+| **Shakespeare（新任务）** | 原始 LEAF JSON 与生成的 `.npz` 一律放 **`/root/autodl-tmp/data/shakespeare/`**（20 客户端子集：`/root/autodl-tmp/data/shakespeare20/`）；仓库 `PFLlib/dataset/` 只放符号链接，禁止把大数据集放回 overlay 根盘 |
 | 文档 / 对比图 | 项目根 `docs/`（`visdrone_fl_research_report.md`、`cifar_compare.png`、`mnist_compare.png`） |
 | 历史日志 | 项目根 `logs_3/`（含 `demo_out.log`、`visdrone_all.log`、`oracle_1ep_*.log`） |
 | **TensorBoard 曲线** | 项目根 **`tb/`**（**受 git 跟踪 → 跨主机留存**）；本机镜像 `/root/tf-logs/`（仓库外，不跨机）|
 | **TensorBoard 服务实际 logdir** | **`/root/tf-logs`**（AutoPanel 后台进程 PID 907，端口 6007，`--reload=5`）——**界面上能看到的是这个目录，不是仓库 `tb/`**；清理时必须两边都删 |
+| **2026-12-16 新任务切换** | 用户要求网页只看 Shakespeare 两条及后续。原 29 个历史 run 已整体移到 **`/root/tf-logs_archive_20261216/`**（备份、不在网页显示）；`/root/tf-logs` 现只留 2 条 Shakespeare。仓库 `tb/` 仍保留 29 条历史 + 新增 `tb/shakespeare20/` 两条。后续 PFLlib 运行默认写 `/root/tf-logs`（`--tb_logdir` 可改，空串关闭），使用轻量 `tbwriter.py`，**不 import tensorboard 包**（容器内存上限 2GB，torch + tensorboard 会 OOM）。 |
 | **当前保留（2026-10-23，用户确认后清理）** | **`/root/tf-logs` 14 个 / `tb/` 13 个 / `runs/` 4 个** —— 只留"最终结论"实验：CIFAR 10（基线·标签四方法·**高斯仅 σ=0.04** 四方法+复现）+ VisDrone 3（基线·②·③探针）+ 旧归档 1（MNIST 基线）；`runs/` 只留与 `log/` 对应 4 个 |
 | 已删的诊断曲线 | CIFAR **7 端无攻击对照（74.25%）TB 曲线已删**；数值保留在 `01_Facts.md` §5c(a)，原始日志 `logs_3/cifar10/run_no_attack_baseline_20261023_1417.log` 保留 |
 | 保留原则 | ① 最终结论实验（进 `01_Facts.md` 的）；② 与 `log/` 归档一一对应；③ **探索性数据（σ 阶梯筛选、算法中间版本、冒烟）一律不留**（数值在记忆里，`logs_3/` 原始日志不动） |
