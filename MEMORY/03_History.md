@@ -1,6 +1,6 @@
 # 03_History.md — 时间线（改动与回退）
 
-<!-- 最后更新：2026-12-16（项目完工；保存归档快照） -->
+<!-- 最后更新：2026-12-16（项目完工；仓库清理完成） -->
 <!-- 追加式：新事件加在最上方。回退/证伪的事件保留，不删除。 -->
 <!-- 结论性判断请以 01_Facts.md 为准；本文件只记"做了什么、结果如何"。 -->
 
@@ -8,7 +8,8 @@
 
 - **项目完工确认**：用户确认任务已彻底完工。最终状态见 `00_Current_State.md` / `01_Facts.md` §12.7；VisDrone 26s 九条全部合格，CIFAR 05 NormClip 的 +2 门槛按用户决定暂挂，分布式 26s 仅可用性结论。
 - **保存归档快照**：在完工记录提交上创建分支 `archive/2026-12-16-project-complete` 与 tag `project-complete-20261216`，推送 origin；后续清理以该快照为回退点，不修改快照本身。
-- **待办**：按用户后续给出的具体要求清理项目文件；清理前先盘点大文件/归档/旧日志/TB/checkpoint，确认范围后再动手。
+- **仓库清理完成**：删除 `checkpoints/`（9.9G）、`docs/`、`FedAIoT-main/`、`refs/`、`logs_3/`、`logs_screen/`、`logs_dist_smoke/`、`cache/`、`runs/`、`dist_run/`、`queue*/`、旧 `run-test` 历史方法脚本与旧 `scripts` supervisor；保留核心代码、`MEMORY/`、`log/`、`tb/`、`logs_dist_full/`、`orthogonal_matrices/`、`yolo26s.pt`。分布式 26s 原始日志已通过 `.gitignore` 例外纳入 `logs_dist_full/` 并提交。
+- **快照更新**：`archive/2026-12-16-project-complete` 分支更新到清理后提交；新增 tag `project-complete-20261216-clean`；原 tag `project-complete-20261216` 保留清理前完整状态（aed21e9）。
 
 ## 2026-12-13
 

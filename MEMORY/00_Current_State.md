@@ -1,6 +1,6 @@
 # 00_Current_State.md — 当前状态
 
-<!-- 最后更新：2026-12-16（项目完工；保存归档快照） -->
+<!-- 最后更新：2026-12-16（项目完工；仓库清理完成；保存 cleaned 快照） -->
 <!-- ⚠️ 本文件会过期。与 01_Facts.md 冲突时，以 01_Facts.md 的实测数据为准 -->
 
 ## 一句话
@@ -9,8 +9,8 @@
 
 - 原目标（无攻击联邦基线 mAP@0.5 ≥ 32%）→ ✅ **已超额**：**v8m @1280 跑满 25 轮 → 峰值 47.64%（R13）、平台 ≈47%**（见 `01_Facts.md` §1c）。
 - **项目状态（2026-12-16）：已完工。** VisDrone 26s 九条矩阵全部合格：MinMax DPFLA **35.40**（领先 FedAvg +6.12 / MKrum +19.57 / NormClip +6.61）；标签翻转 DPFLA **35.30**（领先 FedAvg +3.41 / MKrum +1.21 / NormClip +3.50）。CIFAR 除 05 NormClip 峰值 +1.01 未达 +2、按用户决定暂按收录通过外，其余 8 条合格；分布式 26s 可用性 PASS（50/50 轮，mAP 13.72% 不作结论）。
-- **归档快照**：分支 `archive/2026-12-16-project-complete`、tag `project-complete-20261216`（在完工记录提交上创建并推送 origin）。后续清理不修改该快照。
-- **待办**：项目文件清理，具体范围/规则待用户给出后再执行；快照保存前不动文件。
+- **归档快照**：分支 `archive/2026-12-16-project-complete` 已更新到清理后的最终提交；tag `project-complete-20261216` 保留清理前完整状态（aed21e9），新增 tag `project-complete-20261216-clean` 指向清理后状态。两者均已推送 origin。
+- **仓库清理（2026-12-16 完成）**：删除 `checkpoints/`、`docs/`、`FedAIoT-main/`、`refs/`、`logs_3/`、`logs_screen/`、`logs_dist_smoke/`、`cache/`、`runs/`、`dist_run/`、`queue*/`、旧 `run-test` 历史方法脚本与旧 `scripts` supervisor；保留核心代码、`MEMORY/`、`log/`、`tb/`、`logs_dist_full/`（含 26s 原始分布式日志，已纳入 git）、`orthogonal_matrices/`（DPFLA 复现缓存）。复现方式见 `run-test/README.md` 与 `log/README.md`。
 
 ## 高层路线（2026-10-23 用户定稿 → 详见 `08_Roadmap.md`）
 

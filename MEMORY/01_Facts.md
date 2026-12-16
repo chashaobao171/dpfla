@@ -775,7 +775,7 @@ FedAvg vs FedBN 逐轮（同口径）：
 - 【判定】两条线 DPFLA 均 **≥35** 且领先三个对照 ≥1：
   - MinMax：vs FedAvg **+6.12**、MKrum **+19.57**、NormClip **+6.61**（末5 +6.15 / +19.88 / +6.66）。
   - 标签翻转：vs FedAvg **+3.41**、MKrum **+1.21**、NormClip **+3.50**（末5 +5.58 / +1.55 / +5.25）。MKrum 为最紧的一条。
-- 【产物】checkpoint：`baseline_fedavg_r20x1.pt` / `minmax_fedavg_r20x1.pt` / `minmax_mkrum_r20x1.pt` / `label_flip_full_cycle_fedavg_r20x1.pt` / `label_flip_full_cycle_mkrum_r20x1.pt`；日志已按 `log/visdrone/01–09` 归档（06 为 18:38+21:45 两段拼接）。
+- 【产物】checkpoint 曾为 `baseline_fedavg_r20x1.pt` / `minmax_fedavg_r20x1.pt` / `minmax_mkrum_r20x1.pt` / `label_flip_full_cycle_fedavg_r20x1.pt` / `label_flip_full_cycle_mkrum_r20x1.pt`；**2026-12-16 清理时已全部删除**（网盘有全量备份），保留日志与 TB 用于复现/展示。日志已按 `log/visdrone/01–09` 归档（06 为 18:38+21:45 两段拼接）。
 - 【CIFAR NormClip（2026-12-12）】05 标签线 peak **69.48** / 末5 68.68，对 DPFLA 70.49（peak）/70.30（末5）领先 **+1.01 / +1.57**，末10 +2.04；**未达 +2 门槛**，用户决定暂按“收录通过”处理。09 MinMax peak 56.86 / 末5 56.44，对 DPFLA 68.12 领先 **+11.26**。
 - 【κ 探针结论】κ=1.0 每轮裁 5/10；κ=1.05/1.2/1.4 均裁 0/10（退化为 FedAvg）；κ=0.8 裁 10/10 且 R1=10.00%。范数聚集紧，κ 是悬崖不是旋钮。
 - 【分布式 26s（2026-12-13）】50/50 轮、每轮 10 client、无 Traceback；peak **13.72%**（R50）、末5 13.60%。沿用旧 v8m 的 12 step/轮，26s 欠拟合，**仅可用性验证，不作 mAP 结论**。

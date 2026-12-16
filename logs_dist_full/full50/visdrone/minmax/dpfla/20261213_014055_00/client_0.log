@@ -1,0 +1,778 @@
+2026-12-13 01:41:02.929 | INFO     | federated_learning.datasets.visdrone_dataset:_load_or_create_cache:174 - Loading cached annotations from /root/chashaobao/DPFLA-master/cache/cache_VisDrone_train_6471_6ec8b842.pkl
+2026-12-13 01:41:03.187 | INFO     | federated_learning.datasets.visdrone_dataset:_load_or_create_cache:177 - ✓ Loaded 6471 cached annotations
+2026-12-13 01:41:03.187 | INFO     | federated_learning.datasets.visdrone_dataset:__init__:152 - --> Loaded VisDrone train dataset: 6471 images
+2026-12-13 01:41:03.187 | INFO     | federated_learning.datasets.visdrone_dataset:_load_or_create_cache:174 - Loading cached annotations from /root/chashaobao/DPFLA-master/cache/cache_VisDrone_val_548_f6f27a02.pkl
+2026-12-13 01:41:03.201 | INFO     | federated_learning.datasets.visdrone_dataset:_load_or_create_cache:177 - ✓ Loaded 548 cached annotations
+2026-12-13 01:41:03.201 | INFO     | federated_learning.datasets.visdrone_dataset:__init__:152 - --> Loaded VisDrone val dataset: 548 images
+2026-12-13 01:41:03.204 | INFO     | federated_learning.models.model:setup_model:27 - --> Creating YOLO model.....
+2026-12-13 01:41:03.204 | INFO     | federated_learning.models.yolo_wrapper:__init__:132 - --> Creating YOLO26s (pretrained backbone, detection nc=10, aligned with VisDrone val)
+2026-12-13 01:41:03.247 | INFO     | federated_learning.models.yolo_wrapper:__init__:151 - → Loading pretrained YOLO26s model (yolo26s.pt)...
+2026-12-13 01:41:03.302 | INFO     | federated_learning.models.yolo_wrapper:__init__:153 - ✓ Loaded pretrained YOLO26s (COCO head 将在下方替换为 nc=10)
+2026-12-13 01:41:03.547 | INFO     | federated_learning.models.yolo_wrapper:__init__:238 - ✓ 检测头已替换: nc 80 → 10 (reg_max=1, end2end=True；骨干仍为 COCO 预训练)
+2026-12-13 01:41:03.547 | INFO     | federated_learning.models.yolo_wrapper:__init__:265 - ✓ criterion 初始化: E2ELoss（family=26）
+2026-12-13 01:41:03.548 | DEBUG    | federated_learning.models.yolo_wrapper:__init__:286 - ✓ 已启用所有模型参数的梯度
+2026-12-13 01:41:03.549 | DEBUG    | federated_learning.models.yolo_wrapper:__init__:291 - ✓ 已将criterion移到设备: cpu
+2026-12-13 01:41:03.549 | DEBUG    | federated_learning.models.yolo_wrapper:__init__:293 - ✓ 将使用YOLO模型内置损失函数
+2026-12-13 01:41:03.549 | INFO     | federated_learning.models.yolo_wrapper:__init__:305 - --> YOLO model has been created!
+2026-12-13 01:41:03.549 | INFO     | federated_learning.models.model:setup_model:76 - --> Model has been created!
+01:41:03 [INFO] connected to 127.0.0.1:50427
+01:41:03 [INFO] registered: id=0 samples=648 rounds=50
+2026-12-13 01:43:06.776 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 01:43:06.984 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 01:43:06.984 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 01:43:07.034 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 01:43:07.035 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+/root/chashaobao/DPFLA-master/federated_learning/client.py:420: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  amp_scaler = torch.cuda.amp.GradScaler(enabled=use_amp) if use_amp else None
+2026-12-13 01:43:07.090 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 01:43:07.091 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 01:43:08.355 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 01:43:08.362 | DEBUG    | federated_learning.models.yolo_wrapper:forward:551 - ✓ 已将criterion移到设备: cuda:0
+2026-12-13 01:43:08.364 | DEBUG    | federated_learning.models.yolo_wrapper:forward:558 - 模型参数: 366/366 需要梯度
+2026-12-13 01:43:09.191 | DEBUG    | federated_learning.models.yolo_wrapper:forward:595 - loss_tuple type: <class 'tuple'>
+2026-12-13 01:43:09.191 | DEBUG    | federated_learning.models.yolo_wrapper:forward:597 - loss_tuple length: 2
+2026-12-13 01:43:09.191 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[0] shape: torch.Size([3]), requires_grad: True, grad_fn: <AddBackward0 object at 0x7fbda02037f0>
+2026-12-13 01:43:09.191 | DEBUG    | federated_learning.models.yolo_wrapper:forward:600 -   item[1] shape: torch.Size([3]), requires_grad: False, grad_fn: None
+2026-12-13 01:43:25.846 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 01:43:25.847 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 137.4366
+2026-12-13 01:43:25.850 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 01:43:25.875 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 01:43:25.877 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 01:43:25.878 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+01:43:26 [INFO] round 1: update sent
+2026-12-13 01:55:47.886 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 01:55:47.907 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 01:55:47.908 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 01:55:47.946 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 01:55:47.946 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 01:55:47.986 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 01:55:47.986 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 01:55:48.932 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 01:56:05.302 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 01:56:05.303 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 116.4655
+2026-12-13 01:56:05.306 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 01:56:05.342 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 01:56:05.345 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 01:56:05.345 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+01:56:06 [INFO] round 2: update sent
+2026-12-13 02:06:19.625 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 02:06:19.645 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 02:06:19.646 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 02:06:19.683 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 02:06:19.683 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 02:06:19.725 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 02:06:19.725 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 02:06:20.653 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 02:06:36.583 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 02:06:36.584 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 99.3676
+2026-12-13 02:06:36.587 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 02:06:36.615 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 02:06:36.618 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 02:06:36.618 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+02:06:37 [INFO] round 3: update sent
+2026-12-13 02:19:12.012 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 02:19:12.033 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 02:19:12.033 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 02:19:12.072 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 02:19:12.072 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 02:19:12.118 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 02:19:12.118 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 02:19:13.110 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 02:19:30.882 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 02:19:30.883 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 87.8313
+2026-12-13 02:19:30.886 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 02:19:30.922 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 02:19:30.925 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 02:19:30.926 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+02:19:31 [INFO] round 4: update sent
+2026-12-13 02:31:19.115 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 02:31:19.143 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 02:31:19.144 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 02:31:19.183 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 02:31:19.183 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 02:31:19.225 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 02:31:19.225 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 02:31:20.534 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 02:31:40.281 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 02:31:40.283 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 82.0921
+2026-12-13 02:31:40.286 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 02:31:40.316 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 02:31:40.319 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 02:31:40.320 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+02:31:41 [INFO] round 5: update sent
+2026-12-13 02:42:57.265 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 02:42:57.286 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 02:42:57.286 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 02:42:57.325 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 02:42:57.326 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 02:42:57.366 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 02:42:57.366 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 02:42:58.724 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 02:43:16.868 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 02:43:16.868 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 78.5849
+2026-12-13 02:43:16.872 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 02:43:16.903 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 02:43:16.906 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 02:43:16.907 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+02:43:17 [INFO] round 6: update sent
+2026-12-13 02:56:11.494 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 02:56:11.520 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 02:56:11.520 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 02:56:11.560 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 02:56:11.560 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 02:56:11.601 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 02:56:11.601 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 02:56:12.750 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 02:56:29.497 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 02:56:29.498 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 75.8627
+2026-12-13 02:56:29.501 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 02:56:29.533 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 02:56:29.538 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 02:56:29.539 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+02:56:30 [INFO] round 7: update sent
+2026-12-13 03:07:34.149 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 03:07:34.170 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 03:07:34.171 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 03:07:34.209 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 03:07:34.209 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 03:07:34.253 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 03:07:34.253 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 03:07:35.208 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 03:07:52.903 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 03:07:52.904 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 73.3242
+2026-12-13 03:07:52.907 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 03:07:52.941 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 03:07:52.944 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 03:07:52.945 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+03:07:53 [INFO] round 8: update sent
+2026-12-13 03:19:08.183 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 03:19:08.205 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 03:19:08.206 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 03:19:08.246 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 03:19:08.246 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 03:19:08.287 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 03:19:08.287 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 03:19:09.595 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 03:19:27.187 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 03:19:27.187 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 71.5386
+2026-12-13 03:19:27.190 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 03:19:27.254 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 03:19:27.257 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 03:19:27.258 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+03:19:28 [INFO] round 9: update sent
+2026-12-13 03:30:42.780 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 03:30:42.801 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 03:30:42.801 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 03:30:42.839 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 03:30:42.840 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 03:30:42.883 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 03:30:42.883 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 03:30:43.987 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 03:31:01.169 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 03:31:01.170 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 70.4445
+2026-12-13 03:31:01.173 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 03:31:01.204 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 03:31:01.207 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 03:31:01.207 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+03:31:02 [INFO] round 10: update sent
+2026-12-13 03:42:59.841 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 03:42:59.866 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 03:42:59.866 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 03:42:59.906 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 03:42:59.906 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 03:42:59.947 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 03:42:59.947 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 03:43:01.274 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 03:43:18.001 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 03:43:18.001 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 71.3491
+2026-12-13 03:43:18.004 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 03:43:18.035 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 03:43:18.038 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 03:43:18.039 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+03:43:18 [INFO] round 11: update sent
+2026-12-13 03:54:04.414 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 03:54:04.434 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 03:54:04.435 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 03:54:04.474 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 03:54:04.474 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 03:54:04.514 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 03:54:04.514 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 03:54:05.469 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 03:54:21.793 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 03:54:21.793 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 67.1764
+2026-12-13 03:54:21.796 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 03:54:21.825 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 03:54:21.828 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 03:54:21.829 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+03:54:22 [INFO] round 12: update sent
+2026-12-13 04:05:54.714 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 04:05:54.734 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 04:05:54.735 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 04:05:54.773 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 04:05:54.773 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 04:05:54.814 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 04:05:54.814 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 04:05:55.703 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 04:06:12.129 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 04:06:12.129 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 69.6962
+2026-12-13 04:06:12.133 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 04:06:12.165 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 04:06:12.167 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 04:06:12.168 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+04:06:12 [INFO] round 13: update sent
+2026-12-13 04:17:37.647 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 04:17:37.673 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 04:17:37.674 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 04:17:37.715 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 04:17:37.715 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 04:17:37.756 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 04:17:37.756 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 04:17:38.799 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 04:17:55.916 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 04:17:55.916 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 67.4954
+2026-12-13 04:17:55.919 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 04:17:55.949 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 04:17:55.952 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 04:17:55.952 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+04:17:56 [INFO] round 14: update sent
+2026-12-13 04:30:06.853 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 04:30:06.874 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 04:30:06.874 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 04:30:06.913 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 04:30:06.913 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 04:30:06.957 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 04:30:06.958 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 04:30:07.854 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 04:30:24.400 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 04:30:24.401 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 66.8451
+2026-12-13 04:30:24.404 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 04:30:24.441 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 04:30:24.443 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 04:30:24.444 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+04:30:25 [INFO] round 15: update sent
+2026-12-13 04:42:08.853 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 04:42:08.874 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 04:42:08.874 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 04:42:08.913 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 04:42:08.913 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 04:42:08.954 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 04:42:08.954 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 04:42:09.981 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 04:42:26.702 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 04:42:26.703 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 65.0813
+2026-12-13 04:42:26.706 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 04:42:26.748 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 04:42:26.750 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 04:42:26.751 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+04:42:27 [INFO] round 16: update sent
+2026-12-13 04:53:06.916 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 04:53:06.938 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 04:53:06.938 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 04:53:06.976 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 04:53:06.977 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 04:53:07.017 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 04:53:07.017 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 04:53:08.038 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 04:53:24.654 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 04:53:24.654 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 65.0180
+2026-12-13 04:53:24.657 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 04:53:24.690 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 04:53:24.693 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 04:53:24.693 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+04:53:25 [INFO] round 17: update sent
+2026-12-13 05:06:27.584 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 05:06:27.604 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 05:06:27.604 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 05:06:27.642 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 05:06:27.642 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 05:06:27.684 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 05:06:27.684 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 05:06:28.662 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 05:06:45.126 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 05:06:45.126 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 62.8699
+2026-12-13 05:06:45.130 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 05:06:45.162 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 05:06:45.164 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 05:06:45.165 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+05:06:46 [INFO] round 18: update sent
+2026-12-13 05:18:18.954 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 05:18:18.975 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 05:18:18.976 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 05:18:19.014 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 05:18:19.015 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 05:18:19.056 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 05:18:19.056 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 05:18:20.108 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 05:18:37.114 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 05:18:37.115 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 61.9426
+2026-12-13 05:18:37.118 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 05:18:37.150 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 05:18:37.153 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 05:18:37.154 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+05:18:38 [INFO] round 19: update sent
+2026-12-13 05:29:19.548 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 05:29:19.569 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 05:29:19.570 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 05:29:19.609 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 05:29:19.609 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 05:29:19.650 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 05:29:19.650 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 05:29:20.770 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 05:29:36.986 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 05:29:36.987 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 62.3636
+2026-12-13 05:29:36.990 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 05:29:37.019 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 05:29:37.022 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 05:29:37.023 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+05:29:37 [INFO] round 20: update sent
+2026-12-13 05:40:23.825 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 05:40:23.845 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 05:40:23.846 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 05:40:23.885 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 05:40:23.885 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 05:40:23.925 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 05:40:23.926 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 05:40:24.820 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 05:40:40.895 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 05:40:40.896 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 63.2159
+2026-12-13 05:40:40.899 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 05:40:40.930 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 05:40:40.933 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 05:40:40.933 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+05:40:41 [INFO] round 21: update sent
+2026-12-13 05:53:01.353 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 05:53:01.376 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 05:53:01.376 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 05:53:01.415 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 05:53:01.415 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 05:53:01.460 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 05:53:01.460 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 05:53:02.382 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 05:53:18.614 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 05:53:18.614 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 62.1597
+2026-12-13 05:53:18.617 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 05:53:18.648 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 05:53:18.651 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 05:53:18.651 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+05:53:19 [INFO] round 22: update sent
+2026-12-13 06:04:03.191 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 06:04:03.211 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 06:04:03.212 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 06:04:03.250 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 06:04:03.250 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 06:04:03.291 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 06:04:03.291 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 06:04:04.195 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 06:04:20.522 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 06:04:20.522 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 62.0953
+2026-12-13 06:04:20.526 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 06:04:20.558 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 06:04:20.560 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 06:04:20.561 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+06:04:21 [INFO] round 23: update sent
+2026-12-13 06:15:22.867 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 06:15:22.887 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 06:15:22.888 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 06:15:22.926 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 06:15:22.926 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 06:15:22.969 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 06:15:22.969 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 06:15:23.915 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 06:15:39.868 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 06:15:39.868 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 60.1967
+2026-12-13 06:15:39.872 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 06:15:39.904 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 06:15:39.907 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 06:15:39.907 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+06:15:40 [INFO] round 24: update sent
+2026-12-13 06:26:07.340 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 06:26:07.360 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 06:26:07.361 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 06:26:07.398 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 06:26:07.398 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 06:26:07.440 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 06:26:07.440 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 06:26:08.435 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 06:26:24.544 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 06:26:24.544 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 60.7634
+2026-12-13 06:26:24.547 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 06:26:24.577 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 06:26:24.580 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 06:26:24.581 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+06:26:25 [INFO] round 25: update sent
+2026-12-13 06:37:11.079 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 06:37:11.105 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 06:37:11.106 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 06:37:11.143 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 06:37:11.143 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 06:37:11.184 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 06:37:11.184 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 06:37:12.216 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 06:37:28.405 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 06:37:28.405 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 60.7877
+2026-12-13 06:37:28.408 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 06:37:28.439 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 06:37:28.441 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 06:37:28.442 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+06:37:29 [INFO] round 26: update sent
+2026-12-13 06:48:25.229 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 06:48:25.249 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 06:48:25.249 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 06:48:25.287 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 06:48:25.287 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 06:48:25.327 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 06:48:25.327 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 06:48:26.194 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 06:48:41.692 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 06:48:41.692 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 60.8524
+2026-12-13 06:48:41.695 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 06:48:41.726 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 06:48:41.729 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 06:48:41.729 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+06:48:42 [INFO] round 27: update sent
+2026-12-13 07:01:02.167 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 07:01:02.188 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 07:01:02.188 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 07:01:02.227 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 07:01:02.227 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 07:01:02.268 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 07:01:02.268 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 07:01:03.269 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 07:01:19.085 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 07:01:19.086 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 59.6223
+2026-12-13 07:01:19.089 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 07:01:19.119 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 07:01:19.122 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 07:01:19.122 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+07:01:19 [INFO] round 28: update sent
+2026-12-13 07:12:08.560 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 07:12:08.581 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 07:12:08.581 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 07:12:08.619 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 07:12:08.619 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 07:12:08.659 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 07:12:08.659 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 07:12:09.521 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 07:12:25.308 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 07:12:25.309 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 61.3330
+2026-12-13 07:12:25.312 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 07:12:25.342 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 07:12:25.344 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 07:12:25.345 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+07:12:26 [INFO] round 29: update sent
+2026-12-13 07:23:22.073 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 07:23:22.099 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 07:23:22.099 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 07:23:22.137 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 07:23:22.137 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 07:23:22.177 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 07:23:22.177 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 07:23:23.056 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 07:23:38.745 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 07:23:38.745 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 58.6478
+2026-12-13 07:23:38.748 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 07:23:38.777 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 07:23:38.780 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 07:23:38.781 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+07:23:39 [INFO] round 30: update sent
+2026-12-13 07:36:02.508 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 07:36:02.528 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 07:36:02.529 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 07:36:02.566 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 07:36:02.566 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 07:36:02.606 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 07:36:02.606 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 07:36:03.549 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 07:36:19.494 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 07:36:19.495 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 60.0229
+2026-12-13 07:36:19.498 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 07:36:19.526 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 07:36:19.529 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 07:36:19.530 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+07:36:20 [INFO] round 31: update sent
+2026-12-13 07:48:44.356 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 07:48:44.380 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 07:48:44.381 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 07:48:44.419 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 07:48:44.419 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 07:48:44.458 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 07:48:44.458 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 07:48:45.358 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 07:49:01.469 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 07:49:01.470 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 59.6246
+2026-12-13 07:49:01.473 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 07:49:01.512 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 07:49:01.514 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 07:49:01.515 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+07:49:02 [INFO] round 32: update sent
+2026-12-13 07:59:48.681 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 07:59:48.701 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 07:59:48.702 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 07:59:48.739 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 07:59:48.739 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 07:59:48.780 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 07:59:48.780 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 07:59:49.738 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 08:00:05.832 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 08:00:05.832 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 57.9187
+2026-12-13 08:00:05.835 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 08:00:05.862 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 08:00:05.865 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 08:00:05.865 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+08:00:06 [INFO] round 33: update sent
+2026-12-13 08:10:54.135 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 08:10:54.156 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 08:10:54.156 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 08:10:54.194 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 08:10:54.194 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 08:10:54.234 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 08:10:54.234 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 08:10:55.141 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 08:11:11.200 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 08:11:11.201 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 58.3753
+2026-12-13 08:11:11.204 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 08:11:11.231 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 08:11:11.234 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 08:11:11.235 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+08:11:12 [INFO] round 34: update sent
+2026-12-13 08:24:17.064 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 08:24:17.088 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 08:24:17.088 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 08:24:17.126 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 08:24:17.126 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 08:24:17.166 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 08:24:17.166 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 08:24:18.037 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 08:24:34.227 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 08:24:34.227 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 59.3111
+2026-12-13 08:24:34.230 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 08:24:34.256 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 08:24:34.259 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 08:24:34.259 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+08:24:35 [INFO] round 35: update sent
+2026-12-13 08:36:52.282 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 08:36:52.305 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 08:36:52.305 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 08:36:52.343 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 08:36:52.343 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 08:36:52.383 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 08:36:52.383 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 08:36:53.218 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 08:37:08.880 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 08:37:08.880 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 57.5784
+2026-12-13 08:37:08.883 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 08:37:08.911 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 08:37:08.914 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 08:37:08.914 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+08:37:09 [INFO] round 36: update sent
+2026-12-13 08:49:19.039 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 08:49:19.059 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 08:49:19.059 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 08:49:19.097 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 08:49:19.097 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 08:49:19.137 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 08:49:19.137 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 08:49:20.094 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 08:49:36.241 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 08:49:36.242 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 57.7347
+2026-12-13 08:49:36.245 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 08:49:36.270 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 08:49:36.273 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 08:49:36.274 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+08:49:37 [INFO] round 37: update sent
+2026-12-13 09:00:24.968 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 09:00:24.991 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 09:00:24.991 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 09:00:25.029 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 09:00:25.029 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 09:00:25.070 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 09:00:25.070 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 09:00:26.044 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 09:00:42.348 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 09:00:42.349 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 56.9896
+2026-12-13 09:00:42.352 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 09:00:42.380 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 09:00:42.383 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 09:00:42.383 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+09:00:43 [INFO] round 38: update sent
+2026-12-13 09:13:52.206 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 09:13:52.226 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 09:13:52.227 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 09:13:52.264 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 09:13:52.264 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 09:13:52.304 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 09:13:52.304 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 09:13:53.251 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 09:14:09.281 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 09:14:09.282 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 57.8744
+2026-12-13 09:14:09.285 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 09:14:09.309 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 09:14:09.312 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 09:14:09.312 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+09:14:10 [INFO] round 39: update sent
+2026-12-13 09:25:48.140 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 09:25:48.161 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 09:25:48.161 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 09:25:48.199 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 09:25:48.199 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 09:25:48.239 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 09:25:48.239 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 09:25:49.099 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 09:26:04.784 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 09:26:04.784 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 57.0944
+2026-12-13 09:26:04.787 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 09:26:04.811 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 09:26:04.814 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 09:26:04.814 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+09:26:05 [INFO] round 40: update sent
+2026-12-13 09:36:57.882 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 09:36:57.903 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 09:36:57.903 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 09:36:57.941 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 09:36:57.941 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 09:36:57.981 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 09:36:57.981 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 09:36:58.868 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 09:37:14.893 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 09:37:14.893 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 56.3666
+2026-12-13 09:37:14.896 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 09:37:14.922 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 09:37:14.924 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 09:37:14.925 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+09:37:15 [INFO] round 41: update sent
+2026-12-13 09:48:02.781 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 09:48:02.803 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 09:48:02.803 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 09:48:02.849 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 09:48:02.849 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 09:48:02.902 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 09:48:02.902 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 09:48:03.835 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 09:48:20.617 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 09:48:20.618 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 56.2087
+2026-12-13 09:48:20.621 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 09:48:20.645 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 09:48:20.648 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 09:48:20.649 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+09:48:21 [INFO] round 42: update sent
+2026-12-13 09:59:13.741 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 09:59:13.761 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 09:59:13.762 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 09:59:13.799 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 09:59:13.799 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 09:59:13.839 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 09:59:13.839 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 09:59:14.777 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 09:59:30.389 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 09:59:30.389 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 57.8506
+2026-12-13 09:59:30.392 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 09:59:30.421 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 09:59:30.423 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 09:59:30.424 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+09:59:31 [INFO] round 43: update sent
+2026-12-13 10:10:20.595 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 10:10:20.615 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 10:10:20.616 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 10:10:20.654 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 10:10:20.654 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 10:10:20.694 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 10:10:20.694 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 10:10:21.599 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 10:10:37.531 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 10:10:37.531 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 57.2313
+2026-12-13 10:10:37.534 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 10:10:37.560 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 10:10:37.563 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 10:10:37.563 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+10:10:38 [INFO] round 44: update sent
+2026-12-13 10:22:07.833 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 10:22:07.853 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 10:22:07.854 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 10:22:07.892 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 10:22:07.892 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 10:22:07.932 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 10:22:07.932 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 10:22:08.826 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 10:22:24.515 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 10:22:24.516 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 56.6789
+2026-12-13 10:22:24.519 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 10:22:24.546 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 10:22:24.548 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 10:22:24.549 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+10:22:25 [INFO] round 45: update sent
+2026-12-13 10:33:03.757 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 10:33:03.783 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 10:33:03.784 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 10:33:03.851 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 10:33:03.851 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 10:33:03.916 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 10:33:03.916 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 10:33:04.805 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 10:33:20.723 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 10:33:20.723 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 55.4771
+2026-12-13 10:33:20.726 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 10:33:20.758 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 10:33:20.761 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 10:33:20.761 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+10:33:21 [INFO] round 46: update sent
+2026-12-13 10:44:43.536 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 10:44:43.556 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 10:44:43.557 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 10:44:43.595 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 10:44:43.595 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 10:44:43.635 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 10:44:43.635 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 10:44:44.595 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 10:45:00.407 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 10:45:00.407 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 55.3232
+2026-12-13 10:45:00.410 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 10:45:00.440 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 10:45:00.443 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 10:45:00.443 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+10:45:01 [INFO] round 47: update sent
+2026-12-13 10:55:50.690 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 10:55:50.714 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 10:55:50.714 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 10:55:50.752 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 10:55:50.752 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 10:55:50.794 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 10:55:50.794 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 10:55:51.700 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 10:56:07.771 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 10:56:07.772 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 55.2920
+2026-12-13 10:56:07.775 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 10:56:07.804 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 10:56:07.807 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 10:56:07.807 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+10:56:08 [INFO] round 48: update sent
+2026-12-13 11:07:12.314 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 11:07:12.339 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 11:07:12.340 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 11:07:12.377 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 11:07:12.377 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 11:07:12.417 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 11:07:12.417 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 11:07:13.550 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 11:07:30.086 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 11:07:30.086 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 56.7796
+2026-12-13 11:07:30.090 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 11:07:30.120 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 11:07:30.123 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 11:07:30.123 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+11:07:30 [INFO] round 49: update sent
+2026-12-13 11:19:57.935 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cuda) 被调用
+2026-12-13 11:19:57.959 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cuda
+2026-12-13 11:19:57.959 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cuda
+2026-12-13 11:19:57.997 | INFO     | federated_learning.client:participant_update:284 - 🔍 Client Client 0: type=attacker, attack_type=minmax, malicious_behavior_rate=0.0
+2026-12-13 11:19:57.997 | DEBUG    | federated_learning.client:participant_update:374 -   → Attack type is minmax, not label_flipping
+2026-12-13 11:19:58.040 | INFO     | federated_learning.client:participant_update:429 - 🔄 Client 0 开始训练: 41 batches, 1 epoch(s)
+2026-12-13 11:19:58.040 | INFO     | federated_learning.client:participant_update:431 -    → FL_LOCAL_STEPS=12，每轮最多 12 个本地 step
+2026-12-13 11:19:59.226 | INFO     | federated_learning.client:participant_update:443 -    Client 0 - Epoch 1/1 - 2% (1/41)
+2026-12-13 11:20:18.095 | INFO     | federated_learning.client:participant_update:524 -    ✓ Client 0 达到 FL_LOCAL_STEPS=12，提前结束本地训练
+2026-12-13 11:20:18.095 | INFO     | federated_learning.client:participant_update:532 - ✅ Client 0 训练完成！总损失: 55.9492
+2026-12-13 11:20:18.098 | DEBUG    | federated_learning.client:participant_update:539 -   → 梯度已平均化（除以 12 个总步数）
+2026-12-13 11:20:18.160 | DEBUG    | federated_learning.models.yolo_wrapper:to:776 - → YOLOWrapper.to(cpu) 被调用
+2026-12-13 11:20:18.163 | DEBUG    | federated_learning.models.yolo_wrapper:to:784 -   → 移动criterion到 cpu
+2026-12-13 11:20:18.164 | DEBUG    | federated_learning.models.yolo_wrapper:to:786 -   ✓ criterion已移动到 cpu
+11:20:18 [INFO] round 50: update sent
+11:29:22 [INFO] received stop, exiting

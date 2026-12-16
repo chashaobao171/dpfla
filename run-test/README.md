@@ -1,51 +1,54 @@
-# run-test 脚本说明（按数据集归类）
+# run-test 脚本说明（最终矩阵）
 
-当前测试脚本按数据集拆分为 3 个子目录：
+清理后只保留最终验收矩阵用到的入口，数据集为 **CIFAR10** 与 **VisDrone**。
 
-- `run-test/mnist/`
+## 目录
+
 - `run-test/cifar10/`
 - `run-test/visdrone/`
 
-统一原则：
+## 保留的入口
 
-1. DPFLA 主实验固定为 `SVD + K-Means` 路径（`rule='DPFLA'`）。
-2. 攻击场景统一使用 `label_flipping`。
-3. 每个数据集保留两类脚本：
-   - `run_no_attack_baseline.py`：无攻击基线（FedAvg）
-   - `run_dpfla_label_flipping.py`：标签翻转攻击 + DPFLA 防御
+### CIFAR10（ResNet18CIFAR）
 
----
+- `run_no_attack_baseline.py`：无攻击基线
+- `run_no_defense_label_flipping.py`：标签翻转、无防御
+- `run_dpfla_label_flipping.py`：标签翻转 + DPFLA
+- `run_mkrum_label_flipping.py`：标签翻转 + Multi-Krum
+- `run_normclip_label_flipping.py`：标签翻转 + NormClip
+- `run_screen_server_attack.py`：MinMax 线，`FL_RULE=fedavg|mkrum|normclip`
+- `cifar_fed_hparams.py`：CIFAR 固定超参
+
+### VisDrone（YOLO26s）
+
+- `run_no_attack_baseline.py`：无攻击基线
+- `run_no_defense_label_flipping.py`：标签翻转、无防御
+- `run_dpfla_label_flipping.py`：标签翻转 + DPFLA
+- `run_mkrum_label_flipping.py`：标签翻转 + Multi-Krum
+- `run_normclip_label_flipping.py`：标签翻转 + NormClip
+- `run_screen_server_attack.py`：MinMax 线，`FL_RULE=fedavg|mkrum|normclip`
+- `visdrone_fed_hparams.py`：VisDrone 固定超参
+- `detach_helper.py`：`nohup` 脱壳辅助（被上述入口引用）
 
 ## 运行方式
 
-### MNIST
+单条实验直接运行对应脚本即可；需要按九条矩阵顺序复现时，使用：
 
 ```bash
-python run-test/mnist/run_no_attack_baseline.py
-python run-test/mnist/run_dpfla_label_flipping.py
+python scripts/matrix_fill_supervisor.py --dry-run   # 只看计划
+python scripts/matrix_fill_supervisor.py             # 串行执行（带断点续跑）
 ```
 
-### CIFAR10
+VisDrone 分布式复现：
 
 ```bash
-python run-test/cifar10/run_no_attack_baseline.py
-python run-test/cifar10/run_dpfla_label_flipping.py
+bash scripts/run_distributed_full.sh full visdrone
 ```
 
-### VisDrone (YOLO)
+## 日志位置
 
-```bash
-python run-test/visdrone/run_no_attack_baseline.py
-python run-test/visdrone/run_dpfla_label_flipping.py
-FL_ATTACHED=1 python run-test/visdrone/run_no_attack_baseline.py
-(FL_ATTACHED=1 的作用是 禁用nohup，使能实时查看命令行，但关闭终端后实验也中断)
+- 正式矩阵日志：`log/visdrone/`、`log/cifar10/`
+- 分布式原始日志：`logs_dist_full/`
+- TensorBoard：`tb/`（git 备份）与 `/root/tf-logs/`（网站读取）
 
-```
-
----
-
-## 结果解读
-
-- 基线脚本用于给出“无攻击”可达到的性能上限。
-- 攻击+防御脚本用于验证：在 `label_flipping` + 恶意率 30% 下，DPFLA(SVD+K-Means) 是否仍保持可用性能。
-- 所有日志输出到 `logs_3/`。
+`logs_3/`、`logs_screen/`、`logs_dist_smoke/` 已在 2026-12-16 清理中删除。
