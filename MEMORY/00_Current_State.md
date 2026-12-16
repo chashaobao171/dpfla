@@ -6,6 +6,7 @@
 ## 当前任务（2026-12-16 起）：Shakespeare + LSTM
 
 - 分支 `feat/shakespeare-lstm-dpfla`；数据集 Shakespeare20（20 客户端，seed=0 抽样）；模型 `LSTMNet(80→512, 2 层)`；50 轮。
+- **分支策略（2026-12-16 用户定稿）**：`main` / `dev` 保持 `738eb08` 的“刚完工、最简洁”状态，**不合并本任务**；Shakespeare 仅作为额外顺带跑的任务，全部改动只留在 `feat/shakespeare-lstm-dpfla` 分支。
 - 矩阵：**S1 干净 → FedAvgClean（普通 LSTM，无防御，上限参考）**；**S2 标签翻转 30% → DPFLA**（恶意 ID `[1,8,10,17,18,19]`，shift=40）。不加无防御对照。
 - 实测单轮 ≈133s（客户端训练 125s + DPFLA 打分 1.9s + 全局评估 6.3s），50 轮 ≈1.9h/条，两条 ≈3.8h。
 - 数据全部在 `/root/autodl-tmp/data/{shakespeare,shakespeare20}`；仓库内只放符号链接。
